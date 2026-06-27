@@ -1,0 +1,3716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<title>AkademHub — Mass Communication Marketing Research</title>
+<style>
+  :root {
+    --ink: #ffffff;
+    --paper: #f5f7ff;
+    --mid: #eef1fb;
+    --surface: #f0f3ff;
+    --accent: #2563eb;
+    --accent2: #7c3aed;
+    --accent3: #059669;
+    --accent4: #d97706;
+    --accent5: #dc2626;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border: rgba(37,99,235,0.12);
+    --card-bg: #ffffff;
+    --card-hover: #f8faff;
+    --glow-blue: rgba(37,99,235,0.08);
+    --glow-purple: rgba(124,58,237,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f5f7ff;
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    padding-left: max(40px, env(safe-area-inset-left));
+    padding-right: max(40px, env(safe-area-inset-right));
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 12px rgba(37,99,235,0.07);
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* SLIDE WRAPPER */
+  .slide {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 120px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid rgba(37,99,235,0.08);
+    max-width: 1400px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .slide.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SLIDE NUMBERING */
+  .slide-number {
+    position: absolute;
+    top: 100px;
+    right: 60px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* EYEBROW */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* HEADINGS */
+  h1 {
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-green {
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  p { color: var(--text-secondary); line-height: 1.75; margin-bottom: 12px; }
+
+  /* CARDS */
+  .card {
+    background: #ffffff;
+    border: 1px solid rgba(37,99,235,0.12);
+    border-radius: 16px;
+    padding: 28px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(37,99,235,0.05);
+  }
+
+  .card:hover {
+    background: #f8faff;
+    border-color: rgba(37,99,235,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(37,99,235,0.1);
+  }
+
+  .card-accent-blue::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .card-accent-green::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent3), var(--accent));
+  }
+
+  .card-accent-purple::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent5));
+  }
+
+  .card-accent-amber::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent4), var(--accent5));
+  }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+  /* STAT BLOCKS */
+  .stat-value {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tag-blue { background: rgba(37,99,235,0.1); color: #1d4ed8; }
+  .tag-green { background: rgba(5,150,105,0.1); color: #047857; }
+  .tag-purple { background: rgba(124,58,237,0.1); color: #6d28d9; }
+  .tag-amber { background: rgba(217,119,6,0.12); color: #b45309; }
+  .tag-red { background: rgba(220,38,38,0.1); color: #b91c1c; }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    margin: 20px 0;
+  }
+
+  /* LIST */
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .feature-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .swot-cell {
+    padding: 28px;
+    position: relative;
+  }
+
+  .swot-s { background: rgba(5,150,105,0.06); }
+  .swot-w { background: rgba(220,38,38,0.06); }
+  .swot-o { background: rgba(37,99,235,0.06); }
+  .swot-t { background: rgba(217,119,6,0.07); }
+
+  .swot-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .swot-s .swot-label { color: var(--accent3); }
+  .swot-w .swot-label { color: var(--accent5); }
+  .swot-o .swot-label { color: var(--accent); }
+  .swot-t .swot-label { color: var(--accent4); }
+
+  /* PROGRESS BARS */
+  .progress-bar {
+    height: 6px;
+    background: rgba(37,99,235,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0;
+  }
+
+  .slide.visible .progress-fill {
+    width: var(--target-width);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #f5f7ff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  }
+
+  .timeline-year {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* SECTION LABEL */
+  .section-intro {
+    max-width: 700px;
+    margin-bottom: 48px;
+  }
+
+  /* ICON BLOCK */
+  .icon-wrap {
+    min-width: 48px;
+    width: auto;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 22px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-blue { background: rgba(37,99,235,0.1); }
+  .icon-green { background: rgba(5,150,105,0.1); }
+  .icon-purple { background: rgba(124,58,237,0.1); }
+  .icon-amber { background: rgba(217,119,6,0.1); }
+  .icon-red { background: rgba(220,38,38,0.1); }
+
+  /* BIG QUOTE */
+  .big-quote {
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.5;
+    border-left: 3px solid var(--accent);
+    padding-left: 28px;
+    margin: 32px 0;
+  }
+
+  /* HERO SECTION */
+  #slide-01 {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37,99,235,0.06) 0%, transparent 70%);
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  /* COMPETITOR MATRIX */
+  .comp-matrix td:first-child { color: var(--text-primary); font-weight: 600; }
+  .comp-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .dot-full { background: #059669; }
+  .dot-half { background: #d97706; }
+  .dot-empty { background: #cbd5e1; }
+
+  /* STAKEHOLDER MAP */
+  .stakeholder-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background: #f8faff;
+    border: 1px solid rgba(37,99,235,0.12);
+    border-radius: 20px;
+    position: relative;
+  }
+
+  .hub-center {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    padding: 20px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(37,99,235,0.25);
+  }
+
+  .stakeholder-node {
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 40px;
+    padding-bottom: max(60px, calc(40px + env(safe-area-inset-bottom)));
+    border-top: 1px solid rgba(37,99,235,0.1);
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* PILL */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid rgba(37,99,235,0.15);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    box-shadow: 0 1px 4px rgba(37,99,235,0.06);
+  }
+
+  /* =====================
+     RESPONSIVE — TABLET
+  ===================== */
+  @media (max-width: 900px) {
+    .slide { padding: 96px 24px 60px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    nav { padding: 0 20px; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .slide-number { right: 24px; }
+  }
+
+  @media (max-width: 900px) {
+    .cjm-row { grid-template-columns: 1fr 1fr; }
+    .vpc-wrap { grid-template-columns: 1fr; }
+  }
+
+  /* =====================
+     RESPONSIVE — MOBILE (≤480px)
+     Covers iPhone SE, 12/13/14/15, Plus/Pro Max
+  ===================== */
+  @media (max-width: 480px) {
+
+    /* Viewport fix for iOS Safari */
+    html { -webkit-text-size-adjust: 100%; }
+
+    /* NAV */
+    nav {
+      padding: 0 16px;
+      height: 52px;
+    }
+    .nav-logo { font-size: 16px; }
+    .nav-meta { display: none; }
+
+    /* SLIDES */
+    .slide {
+      padding: 76px 16px 48px;
+      min-height: auto;          /* don't force full-screen height on mobile */
+    }
+    .slide-number {
+      top: 58px;
+      right: 16px;
+      font-size: 10px;
+    }
+
+    /* TYPOGRAPHY */
+    h1 {
+      font-size: 28px;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    h3 { font-size: 16px; margin-bottom: 10px; }
+    p  { font-size: 14px; line-height: 1.65; }
+
+    .eyebrow { font-size: 10px; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .stat-value { font-size: 36px; }
+    .big-quote { font-size: 16px; padding-left: 16px; }
+    .section-intro { margin-bottom: 28px; }
+
+    /* GRIDS — always 1 column on phone */
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .grid-auto { grid-template-columns: 1fr; gap: 14px; }
+
+    /* CARDS */
+    .card { padding: 18px 16px; border-radius: 12px; }
+
+    /* SWOT */
+    .swot-grid { grid-template-columns: 1fr; }
+    .swot-cell { padding: 18px 16px; }
+
+    /* CJM — keep horizontal scroll (min-width wrapper handles it) */
+    .cjm-cell { padding: 10px 12px; font-size: 11px; }
+    .cjm-header { font-size: 9px; }
+
+    /* VPC */
+    .vpc-wrap { grid-template-columns: 1fr; }
+    .vpc-right { border-right: none; border-bottom: 1px solid rgba(37,99,235,0.1); }
+    .vpc-right, .vpc-left { padding: 18px 16px; }
+
+    /* TIMELINE */
+    .timeline { padding-left: 24px; }
+    .timeline-item { margin-bottom: 20px; }
+    .timeline-item::before { left: -21px; width: 8px; height: 8px; }
+
+    /* HERO BADGES */
+    .hero-badges { gap: 8px; margin-top: 20px; }
+    .pill { font-size: 11px; padding: 5px 12px; }
+
+    /* RISK ITEMS */
+    .risk-item { padding: 12px; gap: 12px; }
+    .risk-badge { width: 32px; height: 32px; font-size: 10px; }
+
+    /* STAKEHOLDER MAP */
+    .stakeholder-map { padding: 20px 12px; gap: 8px; }
+    .hub-center { font-size: 15px; padding: 14px 20px; }
+    .stakeholder-node { font-size: 11px; padding: 7px 14px; }
+
+    /* CHANNEL ITEMS */
+    .channel-item { padding: 12px 14px; gap: 10px; }
+    .channel-icon { width: 32px; height: 32px; font-size: 16px; }
+
+    /* ICON WRAP */
+    .icon-wrap { width: 40px; height: 40px; font-size: 18px; border-radius: 10px; }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box { padding: 18px 16px; border-radius: 12px; }
+    .highlight-box p { font-size: 14px !important; }
+
+    /* TAGS */
+    .tag { font-size: 10px; padding: 3px 10px; }
+
+    /* TABLES — horizontal scroll */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { min-width: 480px; font-size: 11px; }
+    th, td { padding: 8px 10px; }
+
+    /* FOOTER */
+    footer { padding: 36px 16px; }
+    footer p { font-size: 11px; }
+
+    /* SCROLL BAR keep visible */
+    .scroll-indicator { height: 2px; }
+
+    /* DIVIDER */
+    .divider { margin: 14px 0; }
+
+    /* FLEX ROW → column on phone */
+    .flex-row { flex-direction: column; gap: 12px; }
+
+    /* GLOW ORBS — shrink so they don't overflow */
+    .glow-orb { filter: blur(50px); }
+
+    /* MONO TIER */
+    .mono-tier { gap: 10px; }
+    .mono-bar { height: 6px; }
+
+    /* FINAL SLIDE CTA */
+    #slide-40 .grid-2[style*="gap:40px"] { gap: 20px !important; }
+  }
+
+  /* =====================
+     RESPONSIVE — SMALL PHONES (≤360px)
+     iPhone SE 1st gen, budget Android
+  ===================== */
+  @media (max-width: 360px) {
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    .slide { padding: 72px 12px 40px; }
+    nav { padding: 0 12px; }
+    .card { padding: 14px 12px; }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 2000;
+    transition: width 0.1s;
+  }
+
+  /* VPC canvas */
+  .vpc-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .vpc-right, .vpc-left {
+    padding: 28px;
+  }
+
+  .vpc-right {
+    background: rgba(37,99,235,0.04);
+    border-right: 1px solid rgba(37,99,235,0.1);
+  }
+
+  .vpc-left {
+    background: rgba(5,150,105,0.04);
+  }
+
+  .vpc-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .vpc-right .vpc-title { color: var(--accent); }
+  .vpc-left .vpc-title { color: var(--accent3); }
+
+  /* CJM */
+  .cjm-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 1fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .cjm-cell {
+    background: #ffffff;
+    padding: 14px 16px;
+    font-size: 12px;
+    vertical-align: top;
+  }
+
+  .cjm-header {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .cjm-stage-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .cjm-stage-val { color: var(--accent); font-weight: 700; font-size: 11px; }
+
+  @media (max-width: 900px) {
+    .cjm-row { grid-template-columns: 1fr 1fr; }
+    .vpc-wrap { grid-template-columns: 1fr; }
+  }
+
+  /* RISK MATRIX */
+  .risk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(37,99,235,0.1);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(37,99,235,0.04);
+  }
+
+  .risk-badge {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .risk-high { background: rgba(220,38,38,0.1); color: #b91c1c; }
+  .risk-med { background: rgba(217,119,6,0.12); color: #b45309; }
+  .risk-low { background: rgba(5,150,105,0.1); color: #047857; }
+
+  /* GLOW ORB */
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO BADGE */
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  /* CHANNEL CARD */
+  .channel-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid rgba(37,99,235,0.1);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(37,99,235,0.04);
+  }
+
+  .channel-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* FORCE HORIZONTAL */
+  .flex-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* MONETIZATION */
+  .mono-tier {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mono-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(37,99,235,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .mono-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(124,58,237,0.05));
+    border: 1px solid rgba(37,99,235,0.15);
+    border-radius: 16px;
+    padding: 28px 32px;
+  }
+  /* SLIDE BACKGROUNDS - light theme separation */
+  .slide:nth-child(even) { background: #ffffff; }
+  .slide:nth-child(odd)  { background: #f5f7ff; }
+  #slide-01 {
+    background: linear-gradient(160deg,#eef4ff 0%,#f5f7ff 100%) !important;
+  }
+  /* SWOT GRID light border */
+  .swot-grid { border-color: rgba(37,99,235,0.1); }
+  /* TABLE rows light stripe */
+  tr:nth-child(even) td { background: rgba(37,99,235,0.02); }
+  /* VPC wrap border */
+  .vpc-wrap { border-color: rgba(37,99,235,0.1); }
+
+  /* SVG ICONS */
+  .icon-svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    stroke: currentColor;
+    flex-shrink: 0;
+  }
+  .icon-wrap .icon-svg { width: 26px; height: 26px; }
+  .icon-wrap-double .icon-svg { width: 18px; height: 18px; }
+  .icon-blue  { color: var(--accent); }
+  .icon-green { color: var(--accent3); }
+  .icon-purple{ color: var(--accent2); }
+  .icon-amber { color: var(--accent4); }
+  .icon-red   { color: var(--accent5); }
+  .channel-icon .icon-svg { width: 20px; height: 20px; }
+
+  /* Emotion dots in CJM */
+  .emotion-dot { font-size: 14px; }
+
+  /* =====================
+     INTERACTIVE ENHANCEMENTS
+  ===================== */
+
+  /* Card tilt effect on hover */
+  .card {
+    transition: background 0.25s, border-color 0.25s, transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s;
+    will-change: transform;
+  }
+  .card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 8px 32px rgba(37,99,235,0.13);
+  }
+
+  /* Stat counter animation */
+  .stat-value {
+    transition: opacity 0.4s;
+  }
+
+  /* Animated underline on h2 gradient text */
+  .gradient-text {
+    position: relative;
+  }
+  .gradient-text::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -3px;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+  .slide.visible .gradient-text::after { width: 100%; }
+
+  /* Floating particles canvas */
+  #particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+  }
+
+  /* Ripple on cards */
+  .card {
+    position: relative;
+    overflow: hidden;
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-anim 0.6s linear;
+    background: rgba(37,99,235,0.12);
+    pointer-events: none;
+  }
+  @keyframes ripple-anim {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  /* Feature-list animated entrance */
+  .slide.visible .feature-list li {
+    animation: fadeSlideIn 0.4s both;
+  }
+  .slide.visible .feature-list li:nth-child(1) { animation-delay: 0.1s; }
+  .slide.visible .feature-list li:nth-child(2) { animation-delay: 0.18s; }
+  .slide.visible .feature-list li:nth-child(3) { animation-delay: 0.26s; }
+  .slide.visible .feature-list li:nth-child(4) { animation-delay: 0.34s; }
+  .slide.visible .feature-list li:nth-child(5) { animation-delay: 0.42s; }
+  .slide.visible .feature-list li:nth-child(6) { animation-delay: 0.5s; }
+  .slide.visible .feature-list li:nth-child(7) { animation-delay: 0.58s; }
+  .slide.visible .feature-list li:nth-child(8) { animation-delay: 0.66s; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Card entrance stagger */
+  .slide.visible .card {
+    animation: cardEntrance 0.5s both;
+  }
+  .slide.visible .card:nth-child(1) { animation-delay: 0.05s; }
+  .slide.visible .card:nth-child(2) { animation-delay: 0.12s; }
+  .slide.visible .card:nth-child(3) { animation-delay: 0.19s; }
+  .slide.visible .card:nth-child(4) { animation-delay: 0.26s; }
+  .slide.visible .card:nth-child(5) { animation-delay: 0.33s; }
+  .slide.visible .card:nth-child(6) { animation-delay: 0.40s; }
+  @keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Nav active progress */
+  #scrollBar {
+    transition: width 0.08s linear;
+  }
+
+  /* Cursor follower */
+  .cursor-glow {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.055) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: left 0.18s ease, top 0.18s ease;
+  }
+
+  /* Interactive SWOT hover */
+  .swot-cell {
+    transition: transform 0.22s, box-shadow 0.22s, filter 0.22s;
+    cursor: default;
+  }
+  .swot-cell:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 20px rgba(37,99,235,0.08);
+    filter: brightness(0.97);
+    z-index: 2;
+    position: relative;
+  }
+
+  /* Timeline dot pulse */
+  .timeline-item::before {
+    animation: pulse-dot 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    50%       { box-shadow: 0 0 0 7px rgba(37,99,235,0.07); }
+  }
+
+  /* Tag hover */
+  .tag {
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: default;
+  }
+  .tag:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
+
+  /* Stakeholder node hover */
+  .stakeholder-node {
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s;
+    cursor: default;
+  }
+  .stakeholder-node:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.13);
+  }
+  .hub-center {
+    transition: box-shadow 0.3s;
+    animation: hub-pulse 3s ease-in-out infinite;
+  }
+  @keyframes hub-pulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(37,99,235,0.25); }
+    50%       { box-shadow: 0 0 60px rgba(37,99,235,0.42); }
+  }
+
+  /* Risk item hover */
+  .risk-item {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .risk-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 3px 14px rgba(37,99,235,0.08);
+    border-color: rgba(37,99,235,0.22);
+  }
+
+  /* Eyebrow typing cursor */
+  .eyebrow-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: var(--accent);
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Pill hover */
+  .pill {
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    cursor: default;
+  }
+  .pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(37,99,235,0.1);
+    background: rgba(37,99,235,0.05);
+  }
+
+  /* Highlight box subtle glow on visible */
+  .slide.visible .highlight-box {
+    animation: hlGlow 0.8s ease both;
+    animation-delay: 0.3s;
+  }
+  @keyframes hlGlow {
+    from { box-shadow: 0 0 0 rgba(37,99,235,0); }
+    to   { box-shadow: 0 0 30px rgba(37,99,235,0.07); }
+  }
+
+  /* Back-to-top button */
+  #backToTop {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    transform: scale(0.7) translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.28);
+  }
+  #backToTop.show { opacity: 1; transform: scale(1) translateY(0); }
+  #backToTop:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 6px 24px rgba(37,99,235,0.38); }
+  #backToTop svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 2.5; }
+
+  /* Slide counter mini nav */
+  #slideNav {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 500;
+  }
+  .slide-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(37,99,235,0.2);
+    transition: background 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .slide-dot.active {
+    background: var(--accent);
+    transform: scale(1.6);
+  }
+  .slide-dot:hover { background: var(--accent); transform: scale(1.4); }
+
+
+  /* Large decorative icons (replacing 40px emoji divs) */
+  .large-icon-wrap { display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .large-icon-wrap .icon-svg { width:44px; height:44px; }
+  /* Double-icon wrapper inside icon-wrap */
+  .icon-wrap-double {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .icon-wrap-double .icon-svg { width: 17px; height: 17px; }
+  .icon-wrap-double span[style*="font-size:11px"] { font-size: 10px !important; line-height: 1; }
+
+  @media (max-width: 900px) {
+    #slideNav { display: none; }
+    .cursor-glow { display: none; }
+    #backToTop { bottom: 20px; right: 16px; width: 38px; height: 38px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="scroll-indicator" id="scrollBar"></div>
+
+<canvas id="particles-canvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+<button id="backToTop" title="Back to Top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<div id="slideNav"></div>
+
+
+<nav>
+  <div class="nav-logo">AkademHub</div>
+  <div class="nav-meta">Mass Communication Marketing Research · 2026</div>
+</nav>
+
+<!-- ===== SLIDE 01 — TITLE ===== -->
+<div class="slide" id="slide-01">
+  <div class="glow-orb" style="width:500px;height:500px;background:rgba(37,99,235,0.05);top:-100px;right:-100px;"></div>
+  <div class="glow-orb" style="width:300px;height:300px;background:rgba(124,58,237,0.04);bottom:0;left:100px;"></div>
+  <div class="slide-number">01 / 40</div>
+
+  <div class="eyebrow">Mass Communication Marketing Research</div>
+  <h1><span class="gradient-text">AkademHub</span><br>Digital Platform for<br>Academic Communication</h1>
+
+  <div class="divider"></div>
+
+  <p style="max-width:640px;font-size:16px;color:var(--text-secondary);">
+    A comprehensive marketing study of the academic communication infrastructure of Uzbekistan — analytical tools, strategy, and outlook.
+  </p>
+
+  <div class="hero-badges">
+    <span class="pill"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Academic Ecosystem</span>
+    <span class="pill"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9m14.2 0C23 8.8 23 15.2 19.1 19.1M9 12c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3-3-1.3-3-3zm3 9v-3"/></svg> Mass Communications</span>
+    <span class="pill"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="m15 9-6 6M9 9l6 6"/></svg> Startup Analysis</span>
+    <span class="pill"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="2" y1="14" x2="22" y2="14"/></svg> Uzbekistan</span>
+    <span class="pill"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2026</span>
+  </div>
+
+  <div class="grid-4" style="margin-top:56px;">
+    <div class="card card-accent-blue">
+      <div class="stat-value gradient-text">40</div>
+      <div class="stat-label">analytical blocks</div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="stat-value gradient-text-green">7+</div>
+      <div class="stat-label">audience segments</div>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="stat-value" style="background:linear-gradient(135deg,var(--accent2),var(--accent5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">5</div>
+      <div class="stat-label">year planning horizon</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="stat-value" style="background:linear-gradient(135deg,var(--accent4),var(--accent5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">∞</div>
+      <div class="stat-label">reach potential</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 02 — RELEVANCE ===== -->
+<div class="slide" id="slide-02">
+  <div class="slide-number">02 / 40</div>
+  <div class="eyebrow">Topic Relevance</div>
+  <h2>Why This Matters <span class="gradient-text">Now</span></h2>
+
+  <div class="section-intro">
+    <p>The modern academic environment is experiencing a structural communication crisis: science produces knowledge but fails to convey it to society, business, and government. This gap is becoming increasingly costly.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card-accent-red">
+      <div class="icon-wrap icon-red"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg></div>
+      <h3>Communication Gap</h3>
+      <p style="font-size:13px;">Academic results fail to reach business. According to UNESCO, over 70% of research in developing countries finds no practical application.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+      <h3>Formalization of Science</h3>
+      <p style="font-size:13px;">Conferences are increasingly held for reporting purposes rather than genuine scientific dialogue. Infrastructure for real participant interaction is absent.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <h3>Digital Transformation</h3>
+      <p style="font-size:13px;">The global EdTech market has exceeded $400 billion. Academic platforms are the fastest-growing segment with a CAGR of over 18%.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:32px;">
+    <div class="big-quote">
+      "The absence of communication infrastructure between science, business, and society is one of the key reasons for low innovation activity in the region"
+    </div>
+    <p style="font-size:13px;margin:0;">— a documented problem in the study of Central Asia's academic environment</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div class="card">
+      <h3 style="color:var(--accent3);font-size:14px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Market Context</h3>
+      <ul class="feature-list" style="margin-top:8px;">
+        <li>Uzbekistan — 36+ million people, the region's youngest demographic</li>
+        <li>Over 170 higher education institutions in the country</li>
+        <li>The "Uzbekistan 2030" state strategy includes digitalization of education</li>
+        <li>Growth of scientific publications: +40% from 2020–2025</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent);font-size:14px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Why AkademHub?</h3>
+      <ul class="feature-list" style="margin-top:8px;">
+        <li>First platform of this scale in the region</li>
+        <li>Closes a systemic communication gap</li>
+        <li>Market readiness: the academic community seeks digital tools</li>
+        <li>Supported by the government's innovation agenda</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 03 — STARTUP OVERVIEW ===== -->
+<div class="slide" id="slide-03">
+  <div class="slide-number">03 / 40</div>
+  <div class="eyebrow">Startup Overview</div>
+  <h2><span class="gradient-text">AkademHub</span> — What Is It</h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <p>AkademHub (akademhub.uz) is a next-generation digital communication platform built to unite participants of the academic ecosystem in a single media space.</p>
+      <p>At the current stage, the platform operates as an aggregator and catalogue of academic conferences with filtering by field, format (online / offline / hybrid), country, and language.</p>
+
+      <div class="divider"></div>
+
+      <div class="grid-2" style="gap:16px;">
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">DOMAIN</div>
+          <div style="font-weight:600;font-size:15px;">akademhub.uz</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">STAGE</div>
+          <div style="font-weight:600;font-size:15px;">MVP / Early Stage</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">MARKET</div>
+          <div style="font-weight:600;font-size:15px;">Uzbekistan / CIS</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px;">MODEL</div>
+          <div style="font-weight:600;font-size:15px;">B2B2C Platform</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-col">
+      <div class="card card-accent-blue">
+        <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+        <h3>Universities</h3>
+        <p style="font-size:13px;">Publishing conferences, attracting participants, increasing the visibility of academic activity</p>
+      </div>
+      <div class="card card-accent-green">
+        <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="14.83" y1="9.17" x2="18.36" y2="5.64"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg></div>
+        <h3>Researchers</h3>
+        <p style="font-size:13px;">Finding relevant venues, networking, seeking partners for joint projects</p>
+      </div>
+      <div class="card card-accent-purple">
+        <div class="icon-wrap icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+        <h3>Business & Investors</h3>
+        <p style="font-size:13px;">Accessing the academic environment, finding innovative projects, supporting R&D</p>
+      </div>
+      <div class="card card-accent-amber">
+        <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3>Students</h3>
+        <p style="font-size:13px;">Participating in conferences, publishing first research, entering the scientific community</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 04 — MARKET PROBLEM ===== -->
+<div class="slide" id="slide-04">
+  <div class="slide-number">04 / 40</div>
+  <div class="eyebrow">Market Problem</div>
+  <h2>A Systemic <span class="gradient-text">Communication Gap</span></h2>
+
+  <p style="max-width:700px;margin-bottom:36px;">The academic environment suffers a structural communication deficit along several key dimensions, each being both an independent problem and part of a systemic crisis.</p>
+
+  <div class="grid-2">
+    <div class="card card-accent-red">
+      <span class="tag tag-red" style="margin-bottom:16px;">Problem A</span>
+      <h3>Science Isolation</h3>
+      <p style="font-size:13px;">Research results remain within academic circles and do not reach business environments, media spaces, or public discourse. Knowledge transfer infrastructure is absent.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <span class="tag tag-amber" style="margin-bottom:16px;">Problem B</span>
+      <h3>Conference Formalization</h3>
+      <p style="font-size:13px;">Conferences have become a mechanism for publication activity rather than a venue for genuine scientific exchange. Aggregators with event filtering and systematization are absent.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <span class="tag tag-purple" style="margin-bottom:16px;">Problem C</span>
+      <h3>Lack of Academic Networking</h3>
+      <p style="font-size:13px;">Researchers, students, and organizations lack a unified platform for finding partners, collaborating, and exchanging expertise. Professional connections form by chance.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="tag tag-blue" style="margin-bottom:16px;">Problem D</span>
+      <h3>Opacity of Academic Activity</h3>
+      <p style="font-size:13px;">Rankings, publications, and achievements of universities and researchers are not aggregated. Business and investors cannot see the potential of the academic environment and do not know how to enter it.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box" style="margin-top:28px;">
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Key Takeaway</div>
+        <p style="margin:0;font-size:14px;color:var(--text-primary);">The market demands not just another event catalogue, but a full-fledged communication infrastructure — a media space uniting all participants of the academic ecosystem.</p>
+      </div>
+      <div class="tag tag-green" style="padding:8px 20px;font-size:13px;">→ That is exactly AkademHub</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 05 — SITUATION ANALYSIS ===== -->
+<div class="slide" id="slide-05">
+  <div class="slide-number">05 / 40</div>
+  <div class="eyebrow">Analysis of the Current Situation</div>
+  <h2>The State of the Academic Environment <span class="gradient-text">Today</span></h2>
+
+  <div class="grid-2" style="gap:40px;align-items:start;">
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:16px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Quantitative Indicators</h3>
+      <div class="flex-col" style="gap:14px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;color:var(--text-secondary);">University coverage in the region</span>
+            <span style="font-size:13px;color:var(--accent);font-weight:600;">170+</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--accent3),var(--accent));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;color:var(--text-secondary);">Share of conferences without digital presence</span>
+            <span style="font-size:13px;color:var(--accent5);font-weight:600;">~65%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--accent5),var(--accent4));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;color:var(--text-secondary);">Youth (18–35) in the academic environment</span>
+            <span style="font-size:13px;color:var(--accent);font-weight:600;">~60%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:60%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;color:var(--text-secondary);">Internet penetration (Uzbekistan)</span>
+            <span style="font-size:13px;color:var(--accent3);font-weight:600;">76%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:76%;background:linear-gradient(90deg,var(--accent3),var(--accent));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;color:var(--text-secondary);">EdTech market growth in CIS (CAGR)</span>
+            <span style="font-size:13px;color:var(--accent4);font-weight:600;">18%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:18%;background:linear-gradient(90deg,var(--accent4),var(--accent5));"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:16px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Qualitative Picture</h3>
+      <ul class="feature-list">
+        <li>No centralized database of academic events exists in the region</li>
+        <li>Communication among scholars is predominantly offline and informal</li>
+        <li>Universities compete rather than collaborate — no culture of open collaboration exists</li>
+        <li>The business community lacks transparent mechanisms to access science</li>
+        <li>Young researchers lack mentorship and professional networks</li>
+        <li>The government invests in science but lacks tools to measure impact</li>
+        <li>International partners struggle to find Uzbek academic counterparts</li>
+        <li>No unified national academic brand exists in the global space</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 06 — PHILOSOPHY ===== -->
+<div class="slide" id="slide-06">
+  <div class="slide-number">06 / 40</div>
+  <div class="eyebrow">Project Philosophy</div>
+  <h2>The Ideology of <span class="gradient-text">AkademHub</span></h2>
+
+  <div class="big-quote">
+    "Science without communication is light in a locked room. AkademHub opens the doors."
+  </div>
+
+  <div class="grid-3" style="margin-top:28px;">
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5a3 3 0 10-5.997.125 4 4 0 00-2.526 5.77 4 4 0 00.556 6.588A4 4 0 1012 18Z"/><path d="M12 5a3 3 0 115.997.125 4 4 0 012.526 5.77 4 4 0 01-.556 6.588A4 4 0 1112 18Z"/></svg></div>
+      <h3>Open Knowledge</h3>
+      <p style="font-size:13px;">Scientific ideas must flow freely between universities, business, and society. Barriers to access are barriers to progress.</p>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11l-2.4-2.4a2 2 0 00-2.8 0L9 11m2-2l3.6-3.6a2 2 0 012.8 0L20 8m0 0l1 1-7 7-4-4-5 5"/></svg></div>
+      <h3>Collaboration as the Norm</h3>
+      <p style="font-size:13px;">AkademHub builds a culture in which collaboration between universities, countries, and disciplines is the norm, not the exception.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12m0 0C12 7 7 5 2 6c0 5 2 10 10 6m0 0c0-5 5-7 10-6-1 4-4 8-10 6"/></svg></div>
+      <h3>Science for Life</h3>
+      <p style="font-size:13px;">Research must solve real problems — social, economic, environmental. Applied science is a responsibility to society.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v3m8-3v3M3.07 7.5A9.9 9.9 0 002 12c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10m0 5v5l3 3"/></svg></div>
+      <h3>Transparency</h3>
+      <p style="font-size:13px;">Academic activity must be visible, measurable, and accessible. Only transparency builds trust and attracts investment.</p>
+    </div>
+    <div class="card">
+      <div class="icon-wrap icon-red"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="m15 9-6 6M9 9l6 6"/></svg></div>
+      <h3>Youth at the Center</h3>
+      <p style="font-size:13px;">The next generation of researchers is the region's greatest resource. AkademHub is their entry point into global science.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <h3>Global Scale</h3>
+      <p style="font-size:13px;">A regional platform with global ambitions. Connecting Uzbekistan to the world academic network is a strategic priority.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 07 — MISSION ===== -->
+<div class="slide" id="slide-07">
+  <div class="slide-number">07 / 40</div>
+  <div class="eyebrow">Project Mission</div>
+  <h2>Why <span class="gradient-text">We Exist</span></h2>
+
+  <div class="highlight-box" style="margin-bottom:40px;">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Mission Statement</div>
+    <p style="font-size:20px;color:var(--text-primary);line-height:1.6;margin:0;font-weight:500;">
+      AkademHub creates a unified digital communication space for the academic community, bridging the gap between science, business, and society, and cultivating a culture of applied research and open collaboration in Central Asia.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div style="text-align:center;padding:28px 20px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+      <div class="large-icon-wrap"><<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>></div>
+      <div style="font-weight:700;margin-bottom:8px;">Unite</div>
+      <p style="font-size:13px;">Building connections between participants in the academic ecosystem who were previously isolated from one another</p>
+    </div>
+    <div style="text-align:center;padding:28px 20px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+      <div class="large-icon-wrap"><<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9m14.2 0C23 8.8 23 15.2 19.1 19.1M9 12c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3-3-1.3-3-3zm3 9v-3"/></svg>></div>
+      <div style="font-weight:700;margin-bottom:8px;">Broadcast</div>
+      <p style="font-size:13px;">Conveying scientific achievements and ideas to business, society, and government in an accessible format</p>
+    </div>
+    <div style="text-align:center;padding:28px 20px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+      <div class="large-icon-wrap"><<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12m0 0C12 7 7 5 2 6c0 5 2 10 10 6m0 0c0-5 5-7 10-6-1 4-4 8-10 6"/></svg>></div>
+      <div style="font-weight:700;margin-bottom:8px;">Develop</div>
+      <p style="font-size:13px;">Supporting the growth of research activity and shaping a new academic culture</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 08 — VISION ===== -->
+<div class="slide" id="slide-08">
+  <div class="slide-number">08 / 40</div>
+  <div class="eyebrow">Project Vision</div>
+  <h2>How We See <span class="gradient-text">the Future</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <div class="highlight-box" style="margin-bottom:24px;">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:12px;">Vision Statement</div>
+        <p style="font-size:16px;color:var(--text-primary);line-height:1.7;margin:0;">
+          By 2030, AkademHub becomes the leading academic communication hub of Central Asia — a space where science, business, government, and society find one another and create together.
+        </p>
+      </div>
+
+      <ul class="feature-list">
+        <li>The region's primary academic communication hub</li>
+        <li>A venue for international conferences and forums</li>
+        <li>A system of academic rankings for universities and researchers</li>
+        <li>A tool for business-science interaction</li>
+        <li>Organizer of the annual Science and Innovation Forum</li>
+        <li>International cooperation with global academic networks</li>
+      </ul>
+    </div>
+
+    <div class="flex-col">
+      <div class="card card-accent-blue">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Annual Science and Innovation Forum</div>
+        <p style="font-size:13px;margin:0;">The platform's flagship event: awarding the best researchers, universities, and investors. Presenting the year's results. Discussing current issues in science and society.</p>
+      </div>
+      <div class="card card-accent-green">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Academic Rankings</div>
+        <p style="font-size:13px;margin:0;">A transparent system for evaluating the activity of universities, researchers, and students. A reputation-building tool for academic organizations.</p>
+      </div>
+      <div class="card card-accent-purple">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Science-Business Match</div>
+        <p style="font-size:13px;margin:0;">A partner-finding mechanism: businesses find academic teams for R&D, investors find innovative projects, researchers find funding.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 09 — GOALS ===== -->
+<div class="slide" id="slide-09">
+  <div class="slide-number">09 / 40</div>
+  <div class="eyebrow">Project Goals</div>
+  <h2>Strategic <span class="gradient-text">Objectives</span></h2>
+
+  <div class="grid-2">
+    <div class="card card-accent-blue">
+      <span class="tag tag-blue" style="margin-bottom:16px;">Communication Goal</span>
+      <h3>Eliminating the Information Barrier</h3>
+      <p style="font-size:13px;">Creating a unified digital space where all information about academic events, participants, and opportunities is available in one place.</p>
+    </div>
+    <div class="card card-accent-green">
+      <span class="tag tag-green" style="margin-bottom:16px;">Ecosystem Goal</span>
+      <h3>Building an Academic Community</h3>
+      <p style="font-size:13px;">Creating a vibrant community of scholars, students, business, and government with a shared culture of open knowledge and applied research.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <span class="tag tag-purple" style="margin-bottom:16px;">Infrastructure Goal</span>
+      <h3>Becoming Academic Infrastructure</h3>
+      <p style="font-size:13px;">Becoming the essential tool for organizing and discovering conferences, networking, and finding partners in the region.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <span class="tag tag-amber" style="margin-bottom:16px;">Economic Goal</span>
+      <h3>Sustainable Business Model</h3>
+      <p style="font-size:13px;">Building a diversified monetization model based on B2B services, advertising, subscriptions, and organizational services.</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-red" style="margin-bottom:16px;">Social Goal</span>
+      <h3>Supporting Youth and Innovation</h3>
+      <p style="font-size:13px;">Creating an entry point for young researchers into global science, lowering the barrier to participation in academic life, and stimulating innovation activity.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="tag tag-blue" style="margin-bottom:16px;">Geopolitical Goal</span>
+      <h3>International Positioning</h3>
+      <p style="font-size:13px;">Creating a globally visible entry point for foreign partners into the academic environment of Uzbekistan and Central Asia.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 10 — TASKS ===== -->
+<div class="slide" id="slide-10">
+  <div class="slide-number">10 / 40</div>
+  <div class="eyebrow">Project Tasks</div>
+  <h2>Operational <span class="gradient-text">Priorities</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:20px;">Short-term (0–12 months)</h3>
+      <ul class="feature-list">
+        <li>Launching a full conference catalogue with organizer verification</li>
+        <li>Registering 50+ universities as partners</li>
+        <li>Building a base of 1,000+ registered users</li>
+        <li>Launching a notification system for new conferences by interest</li>
+        <li>Building partnerships with leading universities in Uzbekistan</li>
+        <li>Developing and launching a mobile app (iOS/Android)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Medium-term (1–3 years)</h3>
+      <ul class="feature-list">
+        <li>Launching researcher profiles and portfolio features</li>
+        <li>Implementing networking and partner search tools</li>
+        <li>Creating an academic rankings section</li>
+        <li>Entering the markets of Kazakhstan, Kyrgyzstan, and Tajikistan</li>
+        <li>Hosting the first Science and Innovation Forum</li>
+        <li>Launching the B2B model for business and investors</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-accent-blue" style="margin-top:28px;">
+    <h3 style="color:var(--accent);margin-bottom:16px;">Long-term tasks (3–5 years)</h3>
+    <div class="grid-3">
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;font-size:14px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> International Expansion</div>
+        <p style="font-size:13px;margin:0;">Expanding beyond the CIS, integrating with global academic networks (Elsevier, ResearchGate, Scopus partners)</p>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;font-size:14px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg> Ranking System</div>
+        <p style="font-size:13px;margin:0;">A recognized regional academic ranking of universities and researchers, cited by media and government</p>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;font-size:14px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v2m0 8v2M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg> Investment Platform</div>
+        <p style="font-size:13px;margin:0;">Science-Business Match mechanism with verified projects and investors, first successful technology transfer cases</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 11 — TARGET AUDIENCE ===== -->
+<div class="slide" id="slide-11">
+  <div class="slide-number">11 / 40</div>
+  <div class="eyebrow">Target Audience</div>
+  <h2>Who Does <span class="gradient-text">AkademHub</span> Serve</h2>
+
+  <div class="grid-auto">
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+      <h3>Undergraduate & Graduate Students</h3>
+      <p style="font-size:13px;">Seeking their first conferences for participation, publication, and professional growth. Highly engaged in the digital environment.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-blue">Ages 18–25</span>
+        <span class="tag tag-green">High Digital</span>
+      </div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg></div>
+      <h3>Researchers & PhD Students</h3>
+      <p style="font-size:13px;">Need networking, conference discovery, and co-author search. Key content producers for the platform.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-green">Ages 25–45</span>
+        <span class="tag tag-amber">Power Users</span>
+      </div>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 21V8l3-3 3 3v13M15 21v-7h-6v7m6-10V4H9v7"/></svg></div>
+      <h3>Universities & Departments</h3>
+      <p style="font-size:13px;">Publishing their conferences, managing visibility, attracting participants, and enhancing academic reputation.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-purple">B2B</span>
+        <span class="tag tag-blue">Organizers</span>
+      </div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+      <h3>Business Organizations</h3>
+      <p style="font-size:13px;">Seeking R&D partners, innovative teams, and ways to support science to enhance HR brand and business reputation.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-amber">B2B</span>
+        <span class="tag tag-green">High LTV</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="icon-wrap icon-red"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v2m0 8v2M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg></div>
+      <h3>Investors & Funds</h3>
+      <p style="font-size:13px;">Seeking innovative startups and academic projects for investment. Interested in transparent analytics.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-red">Venture</span>
+        <span class="tag tag-purple">Grants</span>
+      </div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+      <h3>Government Bodies</h3>
+      <p style="font-size:13px;">Ministries of education, innovation agencies. Using the platform as a monitoring and science development tool.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-blue">Regulator</span>
+        <span class="tag tag-green">Partner</span>
+      </div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <h3>International partners</h3>
+      <p style="font-size:13px;">Foreign universities, foundations, and organizations seeking an entry point into Central Asia's academic environment.</p>
+      <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="tag tag-green">Global</span>
+        <span class="tag tag-purple">Partnership</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 12 — SEGMENTATION ===== -->
+<div class="slide" id="slide-12">
+  <div class="slide-number">12 / 40</div>
+  <div class="eyebrow">Audience Segmentation</div>
+  <h2>User <span class="gradient-text">Matrix</span></h2>
+
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table>
+      <thead>
+        <tr>
+          <th>Segment</th>
+          <th>Need</th>
+          <th>Engagement</th>
+          <th>Monetization</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Students</strong></td>
+          <td>Find a conference, publish</td>
+          <td><span class="tag tag-green">High</span></td>
+          <td>Freemium</td>
+          <td><span class="tag tag-blue">Audience Growth</span></td>
+        </tr>
+        <tr>
+          <td><strong>Researchers</strong></td>
+          <td>Networking, partners, visibility</td>
+          <td><span class="tag tag-green">High</span></td>
+          <td>Premium account</td>
+          <td><span class="tag tag-green">Platform Core</span></td>
+        </tr>
+        <tr>
+          <td><strong>Universities</strong></td>
+          <td>Publishing events, reputation</td>
+          <td><span class="tag tag-amber">Medium</span></td>
+          <td>B2B subscription</td>
+          <td><span class="tag tag-green">Main Revenue</span></td>
+        </tr>
+        <tr>
+          <td><strong>Business</strong></td>
+          <td>R&D partners, HR brand</td>
+          <td><span class="tag tag-amber">Medium</span></td>
+          <td>Corporate plan</td>
+          <td><span class="tag tag-amber">High LTV</span></td>
+        </tr>
+        <tr>
+          <td><strong>Investors</strong></td>
+          <td>Deal flow, analytics</td>
+          <td><span class="tag tag-red">Low</span></td>
+          <td>Premium access</td>
+          <td><span class="tag tag-purple">Strategic</span></td>
+        </tr>
+        <tr>
+          <td><strong>Government</strong></td>
+          <td>Monitoring, policy</td>
+          <td><span class="tag tag-red">Low</span></td>
+          <td>Partnership</td>
+          <td><span class="tag tag-blue">Legitimacy</span></td>
+        </tr>
+        <tr>
+          <td><strong>International</strong></td>
+          <td>Entry point to the region</td>
+          <td><span class="tag tag-amber">Medium</span></td>
+          <td>Partnership fee</td>
+          <td><span class="tag tag-amber">Scaling</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-3" style="margin-top:28px;">
+    <div class="card card-accent-blue">
+      <div class="stat-value gradient-text">B2C</div>
+      <div class="stat-label">Students + Researchers</div>
+      <p style="font-size:12px;margin-top:8px;">Freemium model, high volume, network effect</p>
+    </div>
+    <div class="card card-accent-green">
+      <div class="stat-value gradient-text-green">B2B</div>
+      <div class="stat-label">Universities + Business</div>
+      <p style="font-size:12px;margin-top:8px;">Subscriptions, placements, corporate services</p>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="stat-value" style="background:linear-gradient(135deg,var(--accent2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">G2P</div>
+      <div class="stat-label">Government + Partners</div>
+      <p style="font-size:12px;margin-top:8px;">Strategic partnerships, grants, government contracts</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 13 — STAKEHOLDER MAP ===== -->
+<div class="slide" id="slide-13">
+  <div class="slide-number">13 / 40</div>
+  <div class="eyebrow">Stakeholder Map</div>
+  <h2>Stakeholder <span class="gradient-text">Map</span></h2>
+
+  <div class="stakeholder-map" style="min-height:260px;gap:16px;">
+    <div class="stakeholder-node" style="background:rgba(5,150,105,0.08);border-color:rgba(5,150,105,0.25);color:var(--accent3);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Students</div>
+    <div class="stakeholder-node" style="background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);color:var(--accent);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg> Researchers</div>
+    <div class="hub-center">AkademHub</div>
+    <div class="stakeholder-node" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.25);color:var(--accent2);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 21V8l3-3 3 3v13M15 21v-7h-6v7m6-10V4H9v7"/></svg> Universities</div>
+    <div class="stakeholder-node" style="background:rgba(217,119,6,0.08);border-color:rgba(217,119,6,0.25);color:var(--accent4);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="16" y2="12"/></svg> Business</div>
+    <div class="stakeholder-node" style="background:rgba(220,38,38,0.08);border-color:rgba(220,38,38,0.25);color:var(--accent5);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v2m0 8v2M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg> Investors</div>
+    <div class="stakeholder-node" style="background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);color:var(--accent);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Government</div>
+    <div class="stakeholder-node" style="background:rgba(5,150,105,0.08);border-color:rgba(5,150,105,0.25);color:var(--accent3);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> International</div>
+    <div class="stakeholder-node" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.25);color:var(--accent2);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/></svg> Media</div>
+    <div class="stakeholder-node" style="background:rgba(217,119,6,0.08);border-color:rgba(217,119,6,0.25);color:var(--accent4);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11l-2.4-2.4a2 2 0 00-2.8 0L9 11m2-2l3.6-3.6a2 2 0 012.8 0L20 8m0 0l1 1-7 7-4-4-5 5"/></svg> NGOs</div>
+  </div>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:16px;">Primary Stakeholders (direct interest)</h3>
+      <ul class="feature-list">
+        <li>Students and PhD candidates — core users</li>
+        <li>Researchers — content producers</li>
+        <li>Universities — event organizers</li>
+        <li>Business — consumers of academic products</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:16px;">Secondary Stakeholders (environmental influence)</h3>
+      <ul class="feature-list">
+        <li>Government — shapes the regulatory environment and funding</li>
+        <li>Investors — provide the resource base for innovation</li>
+        <li>Media — amplify the communication effect</li>
+        <li>NGOs and international organizations — growth partners</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 14 — MASS COMM ANALYSIS ===== -->
+<div class="slide" id="slide-14">
+  <div class="slide-number">14 / 40</div>
+  <div class="eyebrow">Mass Communication Analysis</div>
+  <h2>AkademHub as a <span class="gradient-text">Media System</span></h2>
+
+  <p style="max-width:700px;margin-bottom:36px;">From the perspective of mass communication theory, AkademHub operates as a multi-channel media system with many participants — senders and receivers of messages.</p>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:20px;">The Shannon-Weaver Communication Model as Applied to AkademHub</h3>
+      <div class="flex-col" style="gap:8px;">
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start;padding:16px;">
+          <span style="display:inline-flex;align-items:center;width:28px;height:28px;color:var(--accent);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Source</div>
+            <p style="font-size:12px;margin:0;">Universities, conference organizers, researchers — creators of academic content</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start;padding:16px;">
+          <span style="display:inline-flex;align-items:center;width:28px;height:28px;color:var(--accent);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></span>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Channel (AkademHub)</div>
+            <p style="font-size:12px;margin:0;">The platform as mediator and transport infrastructure for academic messages</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start;padding:16px;">
+          <span style="display:inline-flex;align-items:center;width:28px;height:28px;color:var(--accent);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Recipient</div>
+            <p style="font-size:12px;margin:0;">Students, researchers, business, government — consumers of academic content</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:12px;align-items:flex-start;padding:16px;">
+          <span style="display:inline-flex;align-items:center;width:28px;height:28px;color:var(--accent);"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg></span>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Feedback</div>
+            <p style="font-size:12px;margin:0;">Registrations, participation, ratings, comments, reposts — the feedback loop</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Types of Communication on the Platform</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card">
+          <span class="tag tag-blue" style="margin-bottom:10px;">One-to-Many (1:N)</span>
+          <p style="font-size:13px;margin:0;">A university publishes a conference → thousands of researchers learn about it. Classic mass communication.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green" style="margin-bottom:10px;">Many-to-Many (N:N)</span>
+          <p style="font-size:13px;margin:0;">Networking between participants, discussions, collaborations. The social graph of the academic community.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple" style="margin-bottom:10px;">One-to-One (1:1)</span>
+          <p style="font-size:13px;margin:0;">Direct messages between researchers, participation negotiations, personalized recommendations.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber" style="margin-bottom:10px;">Algorithmic (A:N)</span>
+          <p style="font-size:13px;margin:0;">The platform as an active participant: personalized recommendations, interest-based notifications.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 15 — COMM FLOWS ===== -->
+<div class="slide" id="slide-15">
+  <div class="slide-number">15 / 40</div>
+  <div class="eyebrow">Communication Flows</div>
+  <h2>Architecture of <span class="gradient-text">Interactions</span></h2>
+
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 21V8l3-3 3 3v13M15 21v-7h-6v7m6-10V4H9v7"/></svg><span style="font-size:11px;margin:0 2px;">→</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span></span></div>
+      <h3 style="font-size:15px;">University → Community</h3>
+      <p style="font-size:13px;">Publishing conferences, announcements, competition results. Setting the academic agenda.</p>
+      <div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="--target-width:90%;background:var(--accent);"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Intensity: high</div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg> ↔ <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg></div>
+      <h3 style="font-size:15px;">Researcher → Researcher</h3>
+      <p style="font-size:13px;">Horizontal networking, co-authorship, and expertise exchange among scholars across disciplines.</p>
+      <div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="--target-width:70%;background:var(--accent3);"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Intensity: medium</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span style="font-size:11px;margin:0 2px;">→</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg></span></span></div>
+      <h3 style="font-size:15px;">Business → Science</h3>
+      <p style="font-size:13px;">Searching for R&D partners, technical experts, and requesting applied research.</p>
+      <div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="--target-width:40%;background:var(--accent4);"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Intensity: developing</div>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span style="font-size:11px;margin:0 2px;">→</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span></div>
+      <h3 style="font-size:15px;">International → Local</h3>
+      <p style="font-size:13px;">Invitations to collaborate, grants, joint conferences, academic exchange.</p>
+      <div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="--target-width:35%;background:var(--accent2);"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Intensity: initial</div>
+    </div>
+    <div class="card">
+      <div class="icon-wrap icon-red"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span style="font-size:11px;margin:0 2px;">→</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span></div>
+      <h3 style="font-size:15px;">Youth → Labor Market</h3>
+      <p style="font-size:13px;">Presenting the achievements of young researchers to potential employers and investors.</p>
+      <div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="--target-width:55%;background:var(--accent5);"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Intensity: medium</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> ↔ <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M9 21V8l3-3 3 3v13M15 21v-7h-6v7m6-10V4H9v7"/></svg></span></div>
+      <h3 style="font-size:15px;">Government ↔ Science</h3>
+      <p style="font-size:13px;">Monitoring of scientific activity, policy broadcast, funding, and interaction with universities.</p>
+      <div class="progress-bar" style="margin-top:12px;"><div class="progress-fill" style="--target-width:60%;background:var(--accent);"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Intensity: medium</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 16 — PLATFORM AS MEDIA ===== -->
+<div class="slide" id="slide-16">
+  <div class="slide-number">16 / 40</div>
+  <div class="eyebrow">Role of the Media Space</div>
+  <h2>AkademHub as <span class="gradient-text">Academic Media</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <p>AkademHub goes beyond a service product and functions as a media environment — a space where narratives are formed, reputation is built, and the agenda of the region's academic life is set.</p>
+
+      <div class="divider"></div>
+
+      <h3 style="color:var(--accent);margin-bottom:16px;">Media Functions of the Platform</h3>
+      <ul class="feature-list">
+        <li><strong>Informational:</strong> aggregating current events in academic life</li>
+        <li><strong>Reputational:</strong> forming rankings and the public image of organizations</li>
+        <li><strong>Socializing:</strong> broadcasting the norms and values of the scientific community</li>
+        <li><strong>Integrating:</strong> uniting disparate actors into a single field</li>
+        <li><strong>Mobilizing:</strong> stimulating participation in academic life</li>
+        <li><strong>Monitoring:</strong> tracking trends and anomalies in science</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Levels of Media Impact</h3>
+
+      <div class="flex-col" style="gap:16px;">
+        <div class="card card-accent-blue">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Micro Level</div>
+          <p style="font-size:13px;margin:0;">Impact on an individual researcher: awareness of opportunities, career path formation, professional identity</p>
+        </div>
+        <div class="card card-accent-green">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Meso Level</div>
+          <p style="font-size:13px;margin:0;">Impact on universities and organizations: institutional visibility, competitive positioning, talent attraction</p>
+        </div>
+        <div class="card card-accent-purple">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Macro Level</div>
+          <p style="font-size:13px;margin:0;">Impact on society: cultivating a culture of valuing knowledge, raising the country's intellectual capital, international image</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 17 — COMM CHANNELS ===== -->
+<div class="slide" id="slide-17">
+  <div class="slide-number">17 / 40</div>
+  <div class="eyebrow">Communication Channels</div>
+  <h2>Multi-channel <span class="gradient-text">Ecosystem</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:16px;">Owned Media Channels</h3>
+      <div class="flex-col" style="gap:10px;">
+        <div class="channel-item">
+          <div class="channel-icon icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Web platform akademhub.uz</div><p style="font-size:12px;margin:0;">Primary channel — search, registration, profiles, conference catalogue</p></div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Mobile Application</div><p style="font-size:12px;margin:0;">iOS + Android — push notifications, mobile networking</p></div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Email Newsletters</div><p style="font-size:12px;margin:0;">Digests, personalized conference recommendations</p></div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Partner API</div><p style="font-size:12px;margin:0;">Integration with university systems, data export</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:16px;">Partner & Paid Channels</h3>
+      <div class="flex-col" style="gap:10px;">
+        <div class="channel-item">
+          <div class="channel-icon icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Telegram Community</div><p style="font-size:12px;margin:0;">Primary channel for CIS audiences: news, networking</p></div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Instagram / LinkedIn</div><p style="font-size:12px;margin:0;">Visual content, case studies, HR brand for B2B</p></div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11l-2.4-2.4a2 2 0 00-2.8 0L9 11m2-2l3.6-3.6a2 2 0 012.8 0L20 8m0 0l1 1-7 7-4-4-5 5"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">University Partner Channels</div><p style="font-size:12px;margin:0;">Distribution via official university channels</p></div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 013 3v7a3 3 0 01-6 0V5a3 3 0 013-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2m7 9v3m-3 0h6"/></svg></div>
+          <div><div style="font-weight:600;font-size:14px;">Offline Events</div><p style="font-size:12px;margin:0;">Presentations at universities, participation in forums</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 18 — CUSTOMER JOURNEY MAP ===== -->
+<div class="slide" id="slide-18">
+  <div class="slide-number">18 / 40</div>
+  <div class="eyebrow">Customer Journey Map</div>
+  <h2>The <span class="gradient-text">User Journey</span></h2>
+
+  <p style="margin-bottom:28px;color:var(--text-secondary);">Mapping the experience of the key segment — a young researcher / PhD student — from first contact with the platform to becoming an active community member.</p>
+
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <div style="min-width:800px;">
+      <div class="cjm-row">
+        <div class="cjm-cell cjm-header" style="background:rgba(37,99,235,0.05);">Parameter</div>
+        <div class="cjm-cell cjm-header" style="background:rgba(37,99,235,0.05);">1. Awareness</div>
+        <div class="cjm-cell cjm-header" style="background:rgba(37,99,235,0.05);">2. Exploration</div>
+        <div class="cjm-cell cjm-header" style="background:rgba(37,99,235,0.05);">3. Registration</div>
+        <div class="cjm-cell cjm-header" style="background:rgba(37,99,235,0.05);">4. First Engagement</div>
+        <div class="cjm-cell cjm-header" style="background:rgba(37,99,235,0.05);">5. Loyalty</div>
+      </div>
+      <div class="cjm-row">
+        <div class="cjm-cell" style="background:rgba(37,99,235,0.03);"><span class="cjm-stage-label">Action</span></div>
+        <div class="cjm-cell">Sees an ad or recommendation from a colleague</div>
+        <div class="cjm-cell">Visits the site, explores the conference catalogue</div>
+        <div class="cjm-cell">Creates a profile, fills in interests</div>
+        <div class="cjm-cell">Registers for the first conference</div>
+        <div class="cjm-cell">Publishes materials, recommends the platform</div>
+      </div>
+      <div class="cjm-row">
+        <div class="cjm-cell" style="background:rgba(37,99,235,0.03);"><span class="cjm-stage-label">Emotion</span></div>
+        <div class="cjm-cell" style="color:var(--accent4);"><span class="emotion-dot" style="color:var(--accent4);">●</span> Neutral interest</div>
+        <div class="cjm-cell" style="color:var(--accent3);"><span class="emotion-dot" style="color:var(--accent3);">●</span> Curiosity</div>
+        <div class="cjm-cell" style="color:var(--accent3);"><span class="emotion-dot" style="color:var(--accent3);">●</span> Engagement</div>
+        <div class="cjm-cell" style="color:var(--accent);"><span class="emotion-dot" style="color:var(--accent);">●</span> Excitement</div>
+        <div class="cjm-cell" style="color:var(--accent2);"><span class="emotion-dot" style="color:var(--accent2);">●</span> Delight & pride</div>
+      </div>
+      <div class="cjm-row">
+        <div class="cjm-cell" style="background:rgba(37,99,235,0.03);"><span class="cjm-stage-label">Pain Points</span></div>
+        <div class="cjm-cell" style="color:var(--accent5);">Unaware of the platform</div>
+        <div class="cjm-cell" style="color:var(--accent5);">Few conferences, no filters</div>
+        <div class="cjm-cell" style="color:var(--accent5);">Complicated registration</div>
+        <div class="cjm-cell" style="color:var(--accent5);">No support, unclear process</div>
+        <div class="cjm-cell" style="color:var(--accent5);">No reason to return</div>
+      </div>
+      <div class="cjm-row">
+        <div class="cjm-cell" style="background:rgba(37,99,235,0.03);"><span class="cjm-stage-label">Solutions</span></div>
+        <div class="cjm-cell" style="color:var(--accent3);">Targeted ads, Telegram seeding</div>
+        <div class="cjm-cell" style="color:var(--accent3);">SEO, onboarding, UX optimization</div>
+        <div class="cjm-cell" style="color:var(--accent3);">Social login (Google/Telegram)</div>
+        <div class="cjm-cell" style="color:var(--accent3);">Chat support, FAQ, mentoring</div>
+        <div class="cjm-cell" style="color:var(--accent3);">Ratings, badges, referral program</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div class="card card-accent-blue">
+      <h3 style="font-size:14px;color:var(--accent);">Critical Touchpoints</h3>
+      <ul class="feature-list" style="margin-top:8px;">
+        <li>First 30 seconds on the homepage — the registration decision</li>
+        <li>Post-registration onboarding — interest activation</li>
+        <li>First successful conference registration — the "aha moment"</li>
+      </ul>
+    </div>
+    <div class="card card-accent-green">
+      <h3 style="font-size:14px;color:var(--accent3);">Success Metrics</h3>
+      <ul class="feature-list" style="margin-top:8px;">
+        <li>CAC (cost per acquisition) → minimization through organic growth</li>
+        <li>Activation Rate → first conference registration</li>
+        <li>NPS (satisfaction) → experience quality indicator</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 19 — VALUE PROPOSITION CANVAS ===== -->
+<div class="slide" id="slide-19">
+  <div class="slide-number">19 / 40</div>
+  <div class="eyebrow">Value Proposition Canvas</div>
+  <h2>Value <span class="gradient-text">Proposition</span></h2>
+
+  <div class="vpc-wrap" style="margin-bottom:28px;">
+    <div class="vpc-right">
+      <div class="vpc-title">Customer Profile (Researcher)</div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Jobs to Be Done</div>
+        <ul class="feature-list">
+          <li>Publish research and increase citations</li>
+          <li>Find co-authors and project partners</li>
+          <li>Build academic reputation</li>
+          <li>Stay current with events in their field</li>
+        </ul>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;color:var(--accent5);margin-bottom:8px;">Pain Points (Pains)</div>
+        <ul class="feature-list">
+          <li>Difficult to find relevant conferences</li>
+          <li>Isolation from the international community</li>
+          <li>No convenient networking tool</li>
+          <li>Low visibility of their work</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent3);margin-bottom:8px;">Gains</div>
+        <ul class="feature-list">
+          <li>Growth in citations and academic ranking</li>
+          <li>New collaborations and joint projects</li>
+          <li>Access to international opportunities</li>
+        </ul>
+      </div>
+    </div>
+    <div class="vpc-left">
+      <div class="vpc-title">Value Proposition (AkademHub)</div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Products & Services</div>
+        <ul class="feature-list">
+          <li>Conference catalogue with smart filtering</li>
+          <li>Researcher and organization profiles</li>
+          <li>Networking and partner search tools</li>
+          <li>Academic Rankings and analytics</li>
+        </ul>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;color:var(--accent5);margin-bottom:8px;">Pain Relievers</div>
+        <ul class="feature-list">
+          <li>A single place for all regional conferences</li>
+          <li>Smart interest-based recommendations</li>
+          <li>Direct contact with organizers</li>
+          <li>Interface in 3 languages (UZ/RU/EN)</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent3);margin-bottom:8px;">Gain Creators</div>
+        <ul class="feature-list">
+          <li>Public profiles → increased visibility</li>
+          <li>Rankings → recognition of achievements</li>
+          <li>International network → new opportunities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 20 — SWOT ===== -->
+<div class="slide" id="slide-20">
+  <div class="slide-number">20 / 40</div>
+  <div class="eyebrow">SWOT Analysis</div>
+  <h2>Strategic <span class="gradient-text">Position</span></h2>
+
+  <div class="swot-grid">
+    <div class="swot-cell swot-s">
+      <div class="swot-label">S — Strengths</div>
+      <ul class="feature-list">
+        <li>First mover — no direct analogues in the region</li>
+        <li>Clear niche with high growth potential</li>
+        <li>Multilingual (UZ/RU/EN) — broad reach</li>
+        <li>Strong ideological foundation and social mission</li>
+        <li>Modern technology stack, scalability</li>
+        <li>Alignment with the government's digitalization agenda</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-w">
+      <div class="swot-label">W — Weaknesses</div>
+      <ul class="feature-list">
+        <li>Early stage: limited content and user base</li>
+        <li>No published conferences at launch</li>
+        <li>Low brand recognition</li>
+        <li>Dependence on voluntary catalogue contribution</li>
+        <li>Limited team resources at the MVP stage</li>
+        <li>Long path to profitability</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-o">
+      <div class="swot-label">O — Opportunities</div>
+      <ul class="feature-list">
+        <li>Government support for the innovation sector</li>
+        <li>Growing number of universities and researchers in the region</li>
+        <li>Interest from international foundations in Central Asia</li>
+        <li>Digitalization of education: the market is ready for platforms</li>
+        <li>Scarcity of quality academic communication tools</li>
+        <li>Grant programs for academic EdTech projects</li>
+      </ul>
+    </div>
+    <div class="swot-cell swot-t">
+      <div class="swot-label">T — Threats</div>
+      <ul class="feature-list">
+        <li>Entry of major international players (ResearchGate, Academia.edu)</li>
+        <li>Low digital literacy among some academic audiences</li>
+        <li>Resistance to change in the conservative university environment</li>
+        <li>Regulatortory risks in the digital data sphere</li>
+        <li>Idea copying by better-resourced competitors</li>
+        <li>Low monetization readiness of academic audiences</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-accent-blue" style="margin-top:28px;">
+    <h3 style="font-size:14px;margin-bottom:12px;">SWOT Interpretation: Key Strategic Conclusions</h3>
+    <div class="grid-2">
+      <div>
+        <div style="font-size:12px;color:var(--accent3);font-weight:600;margin-bottom:6px;">SO Strategy (growth)</div>
+        <p style="font-size:12px;margin:0;">Leverage first-mover status + government support = rapid market capture and standard-setting</p>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--accent5);font-weight:600;margin-bottom:6px;">WT Strategy (defense)</div>
+        <p style="font-size:12px;margin:0;">Fill the catalogue before competitors arrive and build community loyalty as an entry barrier</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 21 — PEST ===== -->
+<div class="slide" id="slide-21">
+  <div class="slide-number">21 / 40</div>
+  <div class="eyebrow">PEST Analysis</div>
+  <h2>Project <span class="gradient-text">Macro-environment</span></h2>
+
+  <div class="grid-2">
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+      <h3>P — Political Factors</h3>
+      <div class="divider" style="margin:12px 0;width:40px;height:2px;"></div>
+      <ul class="feature-list">
+        <li>State strategy "Digital Uzbekistan 2030" — direct support</li>
+        <li>The Law on Science and Innovation Development creates a favorable environment</li>
+        <li>Ministry of Innovative Development — potential partner</li>
+        <li>Openness to foreign investment in the education sector</li>
+        <li>Policy of attracting foreign universities to the country</li>
+      </ul>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <h3>E — Economic Factors</h3>
+      <div class="divider" style="margin:12px 0;width:40px;height:2px;background:linear-gradient(90deg,var(--accent3),var(--accent));"></div>
+      <ul class="feature-list">
+        <li>Uzbekistan's GDP grows at an average rate of 5–6% per year</li>
+        <li>Growing middle class → growing paying audience</li>
+        <li>Development of the startup ecosystem: funds, accelerators, venture capital</li>
+        <li>International business interest in the Central Asian market</li>
+        <li>University budgets for digital tools are gradually increasing</li>
+      </ul>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg></div>
+      <h3>S — Social Factors</h3>
+      <div class="divider" style="margin:12px 0;width:40px;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent5));"></div>
+      <ul class="feature-list">
+        <li>Uzbekistan is one of the youngest nations in the region (median age ~28)</li>
+        <li>High demand for education and career growth among youth</li>
+        <li>Growing interest in scientific activity and publications</li>
+        <li>A culture of respect for education — the foundation of loyalty</li>
+        <li>Active use of Telegram as the primary media for CIS audiences</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="8" y1="17" x2="8" y2="20"/><line x1="16" y1="17" x2="16" y2="20"/></svg></div>
+      <h3>T — Technological Factors</h3>
+      <div class="divider" style="margin:12px 0;width:40px;height:2px;background:linear-gradient(90deg,var(--accent4),var(--accent5));"></div>
+      <ul class="feature-list">
+        <li>Internet penetration at 76% and rapidly growing</li>
+        <li>Smartphone dominance: 80%+ of mobile traffic</li>
+        <li>Cloud technology development lowers infrastructure costs</li>
+        <li>AI tools open personalization opportunities</li>
+        <li>Telegram bots as a low-cost content distribution channel</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 22 — COMPETITIVE ANALYSIS ===== -->
+<div class="slide" id="slide-22">
+  <div class="slide-number">22 / 40</div>
+  <div class="eyebrow">Competitive Analysis</div>
+  <h2>Competitive <span class="gradient-text">Map</span></h2>
+
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:28px;">
+    <table class="comp-matrix">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Region</th>
+          <th>Conf. Catalogue</th>
+          <th>Networking</th>
+          <th>Local Focus</th>
+          <th>Rankings</th>
+          <th>Business Integration</th>
+          <th>Youth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AkademHub</td>
+          <td>UZ / CentralAsia</td>
+          <td><span class="comp-dot dot-full"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-full"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-full"></span></td>
+        </tr>
+        <tr>
+          <td>ResearchGate</td>
+          <td>Global</td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-full"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+        </tr>
+        <tr>
+          <td>Academia.edu</td>
+          <td>Global</td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+        </tr>
+        <tr>
+          <td>Conf-Conf.rf</td>
+          <td>RU</td>
+          <td><span class="comp-dot dot-full"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+        </tr>
+        <tr>
+          <td>Eventbrite</td>
+          <td>Global</td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+          <td><span class="comp-dot dot-half"></span></td>
+          <td><span class="comp-dot dot-empty"></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:11px;color:var(--text-muted);margin-bottom:20px;display:flex;gap:16px;flex-wrap:wrap;">
+    <span><span class="comp-dot dot-full" style="margin-right:6px;"></span>Full match</span>
+    <span><span class="comp-dot dot-half" style="margin-right:6px;"></span>Partial match</span>
+    <span><span class="comp-dot dot-empty" style="margin-right:6px;"></span>Absent</span>
+  </div>
+
+  <div class="highlight-box">
+    <p style="font-size:15px;color:var(--text-primary);margin:0;">
+      <strong>Conclusion:</strong> AkademHub occupies a unique niche, combining the functions of a conference catalogue, a networking platform, and a regional academic media outlet. No existing competitor simultaneously focuses on Central Asia, multilingualism, and youth orientation.
+    </p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 23 — STRENGTHS & WEAKNESSES/MARKET WEAKNESSES ===== -->
+<div class="slide" id="slide-23">
+  <div class="slide-number">23 / 40</div>
+  <div class="eyebrow">Market Analysis</div>
+  <h2>Strengths & Weaknesses of the <span class="gradient-text">Market Environment</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:16px;">Market Forces</h3>
+      <div class="flex-col" style="gap:10px;">
+        <div class="card">
+          <span class="tag tag-green" style="margin-bottom:8px;">Strength</span>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Market immaturity = first mover advantage</div>
+          <p style="font-size:12px;margin:0;">The academic digital market of Uzbekistan is barely formed. Whoever arrives first sets the standard.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green" style="margin-bottom:8px;">Strength</span>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Network Effect</div>
+          <p style="font-size:12px;margin:0;">The platform's value grows with every new user. The first 10,000 users organically attract the next 50,000.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green" style="margin-bottom:8px;">Strength</span>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Low switching cost</div>
+          <p style="font-size:12px;margin:0;">Consumers are not locked into existing solutions. There is no painful "break" when switching to AkademHub.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="color:var(--accent5);margin-bottom:16px;">Market Weaknesses</h3>
+      <div class="flex-col" style="gap:10px;">
+        <div class="card">
+          <span class="tag tag-red" style="margin-bottom:8px;">Weakness</span>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Low payment readiness</div>
+          <p style="font-size:12px;margin:0;">Academic audiences traditionally expect free services. Monetization is through the B2B segment, not direct user payments.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-red" style="margin-bottom:8px;">Weakness</span>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">University Inertia</div>
+          <p style="font-size:12px;margin:0;">Bureaucratic processes slow down partnership decisions. The sales cycle with a university is 3–12 months.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-red" style="margin-bottom:8px;">Weakness</span>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">"Cold Start" Problem</div>
+          <p style="font-size:12px;margin:0;">Without conferences there are no users, without users there are no conferences. A two-sided market requires launching both sides simultaneously.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 24 — OPPORTUNITIES & THREATS ===== -->
+<div class="slide" id="slide-24">
+  <div class="slide-number">24 / 40</div>
+  <div class="eyebrow">Opportunities & Threats</div>
+  <h2>Strategic <span class="gradient-text">horizon</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent3);margin-right:4px;"></span> Key Opportunities</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">SHORT-TERM</div>
+          <div class="timeline-title">Government grants for science digitalization</div>
+          <div class="timeline-desc">Programs of the Ministry of Innovative Development, IT Park Uzbekistan, and international foundations</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">MEDIUM-TERM</div>
+          <div class="timeline-title">Expansion into CIS countries</div>
+          <div class="timeline-desc">Kazakhstan, Kyrgyzstan, Tajikistan — similar challenges and no competitors</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">LONG-TERM</div>
+          <div class="timeline-title">Become the regional standard for academic communications</div>
+          <div class="timeline-desc">When the market matures, the market leader becomes the de-facto standard for all participants</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="color:var(--accent5);margin-bottom:20px;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent5);margin-right:4px;"></span> Key Threats</h3>
+      <div class="timeline">
+        <div class="timeline-item" style="--dot-color:var(--accent5);">
+          <div class="timeline-year" style="color:var(--accent5);">HIGH RISK</div>
+          <div class="timeline-title">Entry of International Players</div>
+          <div class="timeline-desc">ResearchGate or Elsevier could launch a regional version — a loyal user base must be built before that happens</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year" style="color:var(--accent4);">MEDIUM RISK</div>
+          <div class="timeline-title">Regulatortory changes</div>
+          <div class="timeline-desc">Changes in data or education legislation may require model adaptation</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year" style="color:var(--accent3);">LOW RISK</div>
+          <div class="timeline-title">Technological Lag</div>
+          <div class="timeline-desc">While the market is immature, the technology gap is less critical. Audience growth speed matters more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 25 — POSITIONING ===== -->
+<div class="slide" id="slide-25">
+  <div class="slide-number">25 / 40</div>
+  <div class="eyebrow">Project Positioning</div>
+  <h2>AkademHub's Place <span class="gradient-text">in Market Perception</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <p>AkademHub is positioned not as a technology product, but as an infrastructure project for science development — the equivalent of what LinkedIn is for the professional world, but specifically created for Central Asia's academic community.</p>
+
+      <div class="divider"></div>
+
+      <div class="flex-col" style="gap:12px;">
+        <div class="card card-accent-blue">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">By Function</div>
+          <p style="font-size:13px;margin:0;">"Academic communication hub" — not just an event catalogue, but a living media space for interaction</p>
+        </div>
+        <div class="card card-accent-green">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">By Geography</div>
+          <p style="font-size:13px;margin:0;">Regional focus as a competitive advantage: deep market knowledge vs. global players without local context</p>
+        </div>
+        <div class="card card-accent-purple">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">By Values</div>
+          <p style="font-size:13px;margin:0;">"Science must change lives" — a platform with a mission, not just a service. Ideological positioning creates long-term loyalty</p>
+        </div>
+        <div class="card card-accent-amber">
+          <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent4);margin-bottom:8px;">By Audience</div>
+          <p style="font-size:13px;margin:0;">Young researchers and students as the primary audience — they will "grow up" with the platform and remain loyal long-term</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Positioning Map SVG -->
+      <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:20px;">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Positioning Map</div>
+        <svg viewBox="0 0 320 280" style="width:100%;max-width:320px;">
+          <!-- Axes -->
+          <line x1="20" y1="140" x2="300" y2="140" stroke="rgba(15,23,42,0.15)" stroke-width="1"/>
+          <line x1="160" y1="20" x2="160" y2="260" stroke="rgba(15,23,42,0.15)" stroke-width="1"/>
+          <!-- Axis labels -->
+          <text x="22" y="135" fill="#6b7280" font-size="9" font-family="system-ui">Local</text>
+          <text x="240" y="135" fill="#6b7280" font-size="9" font-family="system-ui">Global</text>
+          <text x="162" y="28" fill="#6b7280" font-size="9" font-family="system-ui">Narrow</text>
+          <text x="162" y="260" fill="#6b7280" font-size="9" font-family="system-ui">Broad</text>
+          <!-- Arrow markers -->
+          <defs>
+            <marker id="arrowhead" markerWidth="6" markerHeight="4" refX="0" refY="2" orient="auto">
+              <polygon points="0 0, 6 2, 0 4" fill="rgba(15,23,42,0.2)"/>
+            </marker>
+          </defs>
+          <!-- Competitors -->
+          <circle cx="240" cy="60" r="16" fill="rgba(167,139,250,0.2)" stroke="rgba(167,139,250,0.5)" stroke-width="1"/>
+          <text x="225" y="55" fill="#7c3aed" font-size="8" font-family="system-ui">ResearchGate</text>
+          <circle cx="230" cy="80" r="12" fill="rgba(167,139,250,0.15)" stroke="rgba(167,139,250,0.3)" stroke-width="1"/>
+          <text x="215" y="98" fill="#7c3aed" font-size="8" font-family="system-ui">Academia.edu</text>
+          <circle cx="200" cy="130" r="10" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+          <text x="175" y="148" fill="#b45309" font-size="8" font-family="system-ui">Eventbrite</text>
+          <circle cx="70" cy="100" r="10" fill="rgba(244,63,94,0.15)" stroke="rgba(244,63,94,0.3)" stroke-width="1"/>
+          <text x="46" y="118" fill="#b91c1c" font-size="8" font-family="system-ui">Conf.рф</text>
+          <!-- AkademHub -->
+          <circle cx="95" cy="200" r="24" fill="rgba(37,99,235,0.15)" stroke="#2563eb" stroke-width="2"/>
+          <text x="63" y="235" fill="#2563eb" font-size="9" font-weight="bold" font-family="system-ui">AkademHub</text>
+          <!-- Glow -->
+          <circle cx="95" cy="200" r="32" fill="none" stroke="rgba(37,99,235,0.1)" stroke-width="1"/>
+        </svg>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">Axes: Local/Global · Narrow/Broad coverage</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 26 — USP ===== -->
+<div class="slide" id="slide-26">
+  <div class="slide-number">26 / 40</div>
+  <div class="eyebrow">Unique Value Proposition</div>
+  <h2>Why <span class="gradient-text">AkademHub Specifically</span></h2>
+
+  <div class="highlight-box" style="margin-bottom:40px;">
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Unique Value Proposition</div>
+    <p style="font-size:22px;color:var(--text-primary);font-weight:600;line-height:1.5;margin:0;">
+      AkademHub is the only platform uniting Central Asia's academic community in one digital space: from conference discovery to networking, rankings, and business connections.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div style="text-align:center;padding:24px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+      <div style="font-size:36px;margin-bottom:12px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <div style="font-weight:700;margin-bottom:8px;color:var(--accent);">Regional Focus</div>
+      <p style="font-size:13px;">Deep understanding of the local context: languages, culture, regulations. Global players cannot provide this.</p>
+    </div>
+    <div style="text-align:center;padding:24px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+      <div style="font-size:36px;margin-bottom:12px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+      <div style="font-weight:700;margin-bottom:8px;color:var(--accent3);">Full Cycle</div>
+      <p style="font-size:13px;">From finding a conference to networking, publishing results, and finding an investor — all in one place.</p>
+    </div>
+    <div style="text-align:center;padding:24px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+      <div style="font-size:36px;margin-bottom:12px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12m0 0C12 7 7 5 2 6c0 5 2 10 10 6m0 0c0-5 5-7 10-6-1 4-4 8-10 6"/></svg></div>
+      <div style="font-weight:700;margin-bottom:8px;color:var(--accent2);">Mission, Not a Service</div>
+      <p style="font-size:13px;">Platform with an ideology and social mission builds a community — not just a user base.</p>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div class="card card-accent-blue">
+      <h3 style="font-size:14px;margin-bottom:12px;">For Researchers</h3>
+      <p style="font-size:13px;margin:0;">"Find a conference, meet colleagues, and become visible to business — all in one place in your native language"</p>
+    </div>
+    <div class="card card-accent-green">
+      <h3 style="font-size:14px;margin-bottom:12px;">For Universities</h3>
+      <p style="font-size:13px;margin:0;">"Publish a conference and attract the best participants from across the region without investing in marketing"</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 27 — BRAND ANALYSIS ===== -->
+<div class="slide" id="slide-27">
+  <div class="slide-number">27 / 40</div>
+  <div class="eyebrow">Brand Analysis</div>
+  <h2>The Identity of <span class="gradient-text">AkademHub</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:20px;">Brand Attributes</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:600;font-size:14px;">Intelligence</span>
+            <span class="tag tag-blue">Core</span>
+          </div>
+          <p style="font-size:12px;margin-top:6px;margin-bottom:0;">Association with intellect, analytics, expertise — the foundation of academic audience trust</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:600;font-size:14px;">Openness</span>
+            <span class="tag tag-green">Core</span>
+          </div>
+          <p style="font-size:12px;margin-top:6px;margin-bottom:0;">Transparency data, open-culture, democratic access to knowledge</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:600;font-size:14px;">Modernity</span>
+            <span class="tag tag-purple">Secondary</span>
+          </div>
+          <p style="font-size:12px;margin-top:6px;margin-bottom:0;">Digital, dynamic, technology-oriented image — attracts youth</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:600;font-size:14px;">Reliability</span>
+            <span class="tag tag-amber">Secondary</span>
+          </div>
+          <p style="font-size:12px;margin-top:6px;margin-bottom:0;">The academic environment requires data credibility and reputational seriousness</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Brand Archetype</h3>
+      <div class="highlight-box">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:10px;">Sage + Connector</div>
+        <p style="font-size:14px;color:var(--text-primary);margin:0;line-height:1.7;">AkademHub carries the archetype of the <em>Sage</em> (expertise, knowledge, analytics) combined with the <em>Connector</em> (connects people, creates community, builds bridges). This combination precisely reflects the platform's dual function.</p>
+      </div>
+
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px;color:var(--accent);margin-bottom:12px;">Tone of Voice</h3>
+        <div class="grid-2" style="gap:10px;">
+          <span class="tag tag-blue" style="display:block;text-align:center;padding:8px;">Professional</span>
+          <span class="tag tag-green" style="display:block;text-align:center;padding:8px;">Inspiring</span>
+          <span class="tag tag-purple" style="display:block;text-align:center;padding:8px;">Inclusive</span>
+          <span class="tag tag-amber" style="display:block;text-align:center;padding:8px;">Concrete</span>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px;color:var(--accent3);margin-bottom:12px;">Visual Identity</h3>
+        <div class="flex-col" style="gap:8px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#2563eb,#7c3aed);flex-shrink:0;"></div>
+            <span style="font-size:12px;color:var(--text-secondary);">Blue-indigo — intellect, trust, academicism</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#059669,#2563eb);flex-shrink:0;"></div>
+            <span style="font-size:12px;color:var(--text-secondary);">Green accent — growth, innovation, positive momentum</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 28 — COMM STRATEGY ===== -->
+<div class="slide" id="slide-28">
+  <div class="slide-number">28 / 40</div>
+  <div class="eyebrow">Communication Strategy</div>
+  <h2>How AkademHub <span class="gradient-text">Speaks to the World</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <p>Communication Strategy AkademHub is built on the principle of <strong>"Education through Engagement"</strong> — the platform does not impose itself, but creates value that the audience itself seeks to receive and share.</p>
+
+      <div class="divider"></div>
+
+      <h3 style="color:var(--accent);margin-bottom:16px;">Strategic Directions</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card card-accent-blue">
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;">1. Thought Leadership</div>
+          <p style="font-size:12px;margin:0;">Publishing analytics on the state of science, rankings, and trends. AkademHub as the authoritative voice of the academic community.</p>
+        </div>
+        <div class="card card-accent-green">
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;">2. Community-Led Growth</div>
+          <p style="font-size:12px;margin:0;">Engaging academic opinion leaders, creating brand ambassadors at every major university.</p>
+        </div>
+        <div class="card card-accent-purple">
+          <div style="font-weight:600;font-size:14px;margin-bottom:6px;">3. Event-Driven Communications</div>
+          <p style="font-size:12px;margin:0;">Every published conference is a news story. The platform lives in the rhythm of academic events.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:16px;">Communication Matrix</h3>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table style="font-size:12px;">
+          <thead>
+            <tr>
+              <th>Audience</th>
+              <th>Key Message</th>
+              <th>Channel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Students</td>
+              <td>"Start your scientific journey here"</td>
+              <td>Instagram, Telegram</td>
+            </tr>
+            <tr>
+              <td>Researchers</td>
+              <td>"Be visible. Find partners."</td>
+              <td>LinkedIn, Email</td>
+            </tr>
+            <tr>
+              <td>Universities</td>
+              <td>"More participants, lower costs"</td>
+              <td>Direct sales, Email</td>
+            </tr>
+            <tr>
+              <td>Business</td>
+              <td>"R&D without the hassle"</td>
+              <td>B2B pitch, Events</td>
+            </tr>
+            <tr>
+              <td>Government</td>
+              <td>"Infrastructure for the country's science"</td>
+              <td>Official channels</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 29 — CONTENT-STRATEGY ===== -->
+<div class="slide" id="slide-29">
+  <div class="slide-number">29 / 40</div>
+  <div class="eyebrow">Content Strategy</div>
+  <h2>Content as a <span class="gradient-text">Competitive Advantage</span></h2>
+
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/></svg></div>
+      <h3>Educational Content</h3>
+      <p style="font-size:13px;">Guides on preparing conference papers, networking tips, science trend reviews. Builds brand expertise.</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">Telegram · Email · Blog</div>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3>Participant Stories</h3>
+      <p style="font-size:13px;">Interviews with successful researchers, case studies of students who found partners through the platform. Social proof.</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">Instagram · LinkedIn · Reels</div>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+      <h3>Analytics & Rankings</h3>
+      <p style="font-size:13px;">Quarterly reports on academic environment activity, university rankings, popular conference topics.</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">LinkedIn · PR · Email</div>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg></div>
+      <h3>Video Content</h3>
+      <p style="font-size:13px;">Short videos about conferences, event backstage, organizer interviews. Maximum youth reach.</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">YouTube · TikTok · Reels</div>
+    </div>
+    <div class="card">
+      <div class="icon-wrap icon-red"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9m-4.27 13a2 2 0 01-3.46 0"/></svg></div>
+      <h3>Academic World News</h3>
+      <p style="font-size:13px;">Science news digests, grants, scholarships, and international opportunities. The platform as an information aggregator.</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">Telegram · Email</div>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><line x1="9" y1="16" x2="9" y2="16"/><line x1="15" y1="16" x2="15" y2="16"/></svg></div>
+      <h3>UGC & Community Content</h3>
+      <p style="font-size:13px;">Participant posts about attended conferences, research results, reviews. User-generated content reduces production costs.</p>
+      <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">Platform · Social</div>
+    </div>
+  </div>
+
+  <div class="card card-accent-blue">
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+      <div>
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Content Rhythm</div>
+        <p style="font-size:13px;margin:0;">Daily: conference news · Weekly: expert content · Monthly: analytical review · Quarterly: rankings</p>
+      </div>
+      <span class="tag tag-green" style="white-space:nowrap;">SEO-first approach</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 30 — PROMOTION PLAN ===== -->
+<div class="slide" id="slide-30">
+  <div class="slide-number">30 / 40</div>
+  <div class="eyebrow">Promotion Plan</div>
+  <h2>Go-to-Market <span class="gradient-text">Strategy</span></h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">Phase 1 · 0–3 months</div>
+      <div class="timeline-title">Building the Base & First Content</div>
+      <div class="timeline-desc">Hands-on work with 20–30 leading Uzbek universities. Direct negotiations with conference organizers. Creating a Telegram channel and launching the first 50 conferences. Goal: 500 registered users.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">Phase 2 · 3–6 months</div>
+      <div class="timeline-title">Organic Growth & Network Effect</div>
+      <div class="timeline-desc">SEO optimization, launching the content machine. Academic ambassador program (2–3 per major university). Partnership with IT Park Uzbekistan and the Ministry of Innovative Development. Goal: 5,000 users.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">Phase 3 · 6–12 months</div>
+      <div class="timeline-title">Entering the B2B Market</div>
+      <div class="timeline-desc">Launching paid packages for universities. First corporate partnerships. Annual mini-forum as the flagship event. Expansion to Kazakhstan. Goal: 20,000 users, first revenue.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">Phase 4 · 12–24 months</div>
+      <div class="timeline-title">Scaling and international expansion</div>
+      <div class="timeline-desc">Expansion to 3–5 CIS countries. Mobile app launch. First full-scale Science and Innovation Forum. Launch of academic rankings. Raising a funding round.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 31 — MONETIZATION ===== -->
+<div class="slide" id="slide-31">
+  <div class="slide-number">31 / 40</div>
+  <div class="eyebrow">Monetization</div>
+  <h2>Monetization <span class="gradient-text">Models</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:20px;">Revenue Streams</h3>
+      <div class="flex-col" style="gap:14px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">B2B Subscriptions (Universities)</span>
+            <span class="tag tag-green">Primary</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px;">Paid access for universities: unlimited conference publication, analytics, priority placement</p>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--accent3),var(--accent));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">Corporate Packages</span>
+            <span class="tag tag-blue">High LTV</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px;">Business access to the researcher database, job posting, conference sponsorship</p>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:55%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">Premium Accounts</span>
+            <span class="tag tag-purple">Scale</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px;">Enhanced profiles for researchers, recommendation priority, profile analytics</p>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:35%;background:linear-gradient(90deg,var(--accent2),var(--accent5));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">Event Organization</span>
+            <span class="tag tag-amber">Flagship</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px;">Organizational services for conferences, the science and innovation forum, sponsorship packages</p>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:50%;background:linear-gradient(90deg,var(--accent4),var(--accent5));"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">Data & Analytics</span>
+            <span class="tag tag-blue">Prospect</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-secondary);margin:0 0 6px;">Aggregated data on academic activity trends for government, foundations, and media</p>
+          <div class="progress-bar"><div class="progress-fill" style="--target-width:25%;background:linear-gradient(90deg,var(--accent),var(--accent3));"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Pricing Architecture (forecast)</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card" style="border-color:rgba(37,99,235,0.12);">
+          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Free (Basic)</div>
+          <div style="font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:8px;">$0</div>
+          <ul class="feature-list" style="gap:6px;">
+            <li style="font-size:12px;">View the conference catalogue</li>
+            <li style="font-size:12px;">Basic researcher profile</li>
+            <li style="font-size:12px;">Registration for 3 conferences/month</li>
+          </ul>
+        </div>
+        <div class="card card-accent-blue">
+          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Pro (Researcher)</div>
+          <div style="font-size:24px;font-weight:800;color:var(--accent);margin-bottom:8px;">$9/month</div>
+          <ul class="feature-list" style="gap:6px;">
+            <li style="font-size:12px;">Extended profile + portfolio</li>
+            <li style="font-size:12px;">Networking and direct messages</li>
+            <li style="font-size:12px;">Profile view analytics</li>
+          </ul>
+        </div>
+        <div class="card card-accent-green">
+          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--accent3);margin-bottom:8px;">Institutional (University)</div>
+          <div style="font-size:24px;font-weight:800;color:var(--accent3);margin-bottom:8px;">from $199/year</div>
+          <ul class="feature-list" style="gap:6px;">
+            <li style="font-size:12px;">Unlimited conferences</li>
+            <li style="font-size:12px;">Organization page, analytics</li>
+            <li style="font-size:12px;">Priority in the catalogue</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 32 — SOCIAL IMPACT ===== -->
+<div class="slide" id="slide-32">
+  <div class="slide-number">32 / 40</div>
+  <div class="eyebrow">Social Impact</div>
+  <h2>Impact on <span class="gradient-text">Society</span></h2>
+
+  <div class="grid-3">
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12m0 0C12 7 7 5 2 6c0 5 2 10 10 6m0 0c0-5 5-7 10-6-1 4-4 8-10 6"/></svg></div>
+      <h3>Culture of Knowledge</h3>
+      <p style="font-size:13px;">Popularizing scientific activity among youth. AkademHub makes science an attractive, modern, and achievable career.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11l-2.4-2.4a2 2 0 00-2.8 0L9 11m2-2l3.6-3.6a2 2 0 012.8 0L20 8m0 0l1 1-7 7-4-4-5 5"/></svg></div>
+      <h3>Social Capital</h3>
+      <p style="font-size:13px;">Creating new professional connections between researchers from different regions and disciplines who were previously isolated.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <h3>International Integration</h3>
+      <p style="font-size:13px;">Reducing isolation of the regional academic community. Creating entry points for global collaborations.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <div class="icon-wrap icon-amber"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v19m-7-7l7-2 7 2M5 14l2-8 5 3 5-3 2 8"/></svg></div>
+      <h3>Equal Access</h3>
+      <p style="font-size:13px;">A student from a small regional university gets the same opportunities to participate in conferences as a researcher from the capital.</p>
+    </div>
+    <div class="card">
+      <div class="icon-wrap icon-red"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg></div>
+      <h3>Applied Science</h3>
+      <p style="font-size:13px;">Bringing science closer to real social problems through the Science-Business Match mechanism. Growing practical relevance of research.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <h3>Human Capital</h3>
+      <p style="font-size:13px;">Investing in the research competencies of youth — long-term growth in the country's human capital and economic competitiveness.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 33 — ECONOMIC IMPACT ===== -->
+<div class="slide" id="slide-33">
+  <div class="slide-number">33 / 40</div>
+  <div class="eyebrow">Economic Impact</div>
+  <h2>Measurable <span class="gradient-text">Economic Impact</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:20px;">Direct Economic Impact</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card card-accent-blue">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--accent);margin-bottom:8px;">Reducing Transaction Costs</div>
+          <p style="font-size:13px;margin:0;">Organizers organizers spend an average of 30–40% of their budget on marketing. The platform reduces these costs by 60–70% through audience aggregation.</p>
+        </div>
+        <div class="card card-accent-green">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--accent3);margin-bottom:8px;">Accelerating Innovation</div>
+          <p style="font-size:13px;margin:0;">Faster science-to-market: the Science-Business Match mechanism shortens the path from research to commercialization from 5–7 years to 2–3 years.</p>
+        </div>
+        <div class="card card-accent-purple">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--accent2);margin-bottom:8px;">Attracting Investment</div>
+          <p style="font-size:13px;margin:0;">A transparent environment for investors increases deal flow into academic projects. Every successful collaboration through the platform creates a multiplier effect.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Indirect Economic Impact</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Developing the Innovation Economy</div>
+          <p style="font-size:13px;margin:0;">Creating an ecosystem for startups based on academic developments. Growth in the number of spin-off companies from universities.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Country Competitiveness</div>
+          <p style="font-size:13px;margin:0;">Growth in Uzbekistan's academic rankings in international indices (Scimago, QS) increases the country's attractiveness to foreign partners.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:11px;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Job Creation</div>
+          <p style="font-size:13px;margin:0;">Platform directly creates jobs in IT, marketing, and event management. Indirectly stimulates employment in the academic sector.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 34 — SCIENTIFIC IMPACT ===== -->
+<div class="slide" id="slide-34">
+  <div class="slide-number">34 / 40</div>
+  <div class="eyebrow">Impact on the Scientific Community</div>
+  <h2>Transformation of <span class="gradient-text">Academic Culture</span></h2>
+
+  <div class="big-quote">
+    "AkademHub changes not only how scientists find conferences — it changes how the scientific community builds relationships, trust, and reputation."
+  </div>
+
+  <div class="grid-2" style="margin-top:28px;">
+    <div>
+      <h3 style="color:var(--accent);margin-bottom:16px;">Before AkademHub</h3>
+      <ul class="feature-list">
+        <li>Conference information is scattered, search takes days</li>
+        <li>Networking only at events themselves — random and limited</li>
+        <li>Reputation is formed only within a narrow disciplinary circle</li>
+        <li>International collaboration is a privilege of prominent scholars</li>
+        <li>Absent transparency in conference quality assessment</li>
+        <li>Students have no visibility in the professional community</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:16px;">After AkademHub</h3>
+      <ul class="feature-list">
+        <li>Single hub: all conferences in one place, instantly</li>
+        <li>Continuous networking through the platform, independent of events</li>
+        <li>Public academic profile — reputation visible to all</li>
+        <li>A young researcher gains access to international partners</li>
+        <li>Rankings and reviews create a culture of conference quality</li>
+        <li>Students participate in academic life from their first year</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 35 — YOUTH IMPACT ===== -->
+<div class="slide" id="slide-35">
+  <div class="slide-number">35 / 40</div>
+  <div class="eyebrow">Impact on Youth</div>
+  <h2>The New Generation of <span class="gradient-text">Researchers</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <p>Youth — the most strategically important segment for AkademHub. The platform is built with the understanding that today's students will define the science of the next decade.</p>
+
+      <div class="divider"></div>
+
+      <div class="flex-col" style="gap:12px;">
+        <div class="card card-accent-blue">
+          <div class="icon-wrap icon-blue" style="width:40px;height:40px;font-size:18px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="13 4 13 8 17 8"/></svg></div>
+          <h3 style="font-size:14px;">Lowering the Entry Barrier</h3>
+          <p style="font-size:12px;margin:0;">A first-year student can find a beginner-friendly conference and take their first professional step.</p>
+        </div>
+        <div class="card card-accent-green">
+          <div class="icon-wrap icon-green" style="width:40px;height:40px;font-size:18px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <h3 style="font-size:14px;">Global perspective</h3>
+          <p style="font-size:12px;margin:0;">Young researchers see conferences from other countries, receive international invitations, and think globally.</p>
+        </div>
+        <div class="card card-accent-purple">
+          <div class="icon-wrap icon-purple" style="width:40px;height:40px;font-size:18px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0012 0V2z"/></svg></div>
+          <h3 style="font-size:14px;">Recognition of Achievements</h3>
+          <p style="font-size:12px;margin:0;">The academic profile records every achievement. Young scholars receive public recognition that motivates further work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(37,99,235,0.06),rgba(124,58,237,0.06));border-color:rgba(37,99,235,0.15);">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Key Impact on Youth</div>
+        <div class="grid-2" style="gap:16px;">
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:800;color:var(--accent);">↑3x</div>
+            <div style="font-size:12px;color:var(--text-muted);">growth in conference participation</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:800;color:var(--accent3);">↓60%</div>
+            <div style="font-size:12px;color:var(--text-muted);">reduction in conference search time</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:800;color:var(--accent2);">+5</div>
+            <div style="font-size:12px;color:var(--text-muted);">new contacts per conference</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:800;color:var(--accent4);">2x</div>
+            <div style="font-size:12px;color:var(--text-muted);">growth in publication activity</div>
+          </div>
+        </div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:12px;">*forecast values based on analytics from similar platforms</div>
+      </div>
+
+      <ul class="feature-list">
+        <li>Mentoring: young researchers find senior colleagues in their field</li>
+        <li>Scholarships and grants: aggregating funding opportunities</li>
+        <li>Career track: from the first conference to public reputation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 36 — INNOVATION ECOSYSTEM ===== -->
+<div class="slide" id="slide-36">
+  <div class="slide-number">36 / 40</div>
+  <div class="eyebrow">Innovation Ecosystem</div>
+  <h2>AkademHub as <span class="gradient-text">Innovation Infrastructure</span></h2>
+
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div class="card card-accent-blue">
+      <div class="icon-wrap icon-blue"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v4m0 0H5m4 0h10M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8m-8 4h5"/></svg> + <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 018.91 14"/></svg></span></div>
+      <h3>Science → Innovation</h3>
+      <p style="font-size:13px;">Platform creates a direct channel between academic research and innovative projects. Scientists become entrepreneurs faster.</p>
+    </div>
+    <div class="card card-accent-green">
+      <div class="icon-wrap icon-green"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 018.91 14"/></svg> + <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v2m0 8v2M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg></span></div>
+      <h3>Innovation → Investment</h3>
+      <p style="font-size:13px;">Innovative projects born on the platform gain direct access to the investment community through the Science-Business Match mechanism.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <div class="icon-wrap icon-purple"><span class="icon-wrap-double"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v2m0 8v2M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg> + <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span></div>
+      <h3>Investment → Policy</h3>
+      <p style="font-size:13px;">Successful innovations create precedents for government policy. AkademHub becomes a platform for transferring best practices into regulation.</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3 style="margin-bottom:16px;font-size:16px;">AkademHub's Place in Uzbekistan's Innovation Ecosystem</h3>
+    <div class="grid-2" style="gap:24px;">
+      <div>
+        <ul class="feature-list">
+          <li>Connection with IT Park Uzbekistan — the country's largest technology hub</li>
+          <li>Integration with programs of the Innovation Center of Uzbekistan</li>
+          <li>Partnership with accelerators to bring academic startups to market</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="feature-list">
+          <li>Participation in international innovation programs (UNDP, World Bank)</li>
+          <li>Connection with global accelerators Y Combinator, Plug&Play through alumni</li>
+          <li>Platform for attracting foreign R&D-of investment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 37 — 5-YEAR OUTLOOK ===== -->
+<div class="slide" id="slide-37">
+  <div class="slide-number">37 / 40</div>
+  <div class="eyebrow">Development Prospects</div>
+  <h2>AkademHub <span class="gradient-text">in 5 Years</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;margin-bottom:28px;">
+    <div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2026 — NOW</div>
+          <div class="timeline-title">MVP: conference catalogue</div>
+          <div class="timeline-desc">Uzbekistan. Catalogue, registration, basic profiles. First 5,000 users.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2027</div>
+          <div class="timeline-title">Platform: networking + rankings</div>
+          <div class="timeline-desc">Researcher profiles, ranking system, first B2B clients. 50,000 users.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2028</div>
+          <div class="timeline-title">Regional Hub: CIS Expansion</div>
+          <div class="timeline-desc">5 countries, mobile app, Science-Business Match. 200,000 users.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2029–2030</div>
+          <div class="timeline-title">The Regional Standard for Academic Communication</div>
+          <div class="timeline-desc">500,000+ users, annual Forum, international partnerships, Series A.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent3);margin-bottom:20px;">Target KPIs for 5 Years</h3>
+      <div class="flex-col" style="gap:12px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-secondary);">Registered users</span>
+            <span style="font-size:18px;font-weight:800;color:var(--accent);">500 000+</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-secondary);">Partner universities</span>
+            <span style="font-size:18px;font-weight:800;color:var(--accent3);">500+</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-secondary);">Conferences in the catalogue</span>
+            <span style="font-size:18px;font-weight:800;color:var(--accent2);">5 000+</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-secondary);">Countries of presence</span>
+            <span style="font-size:18px;font-weight:800;color:var(--accent4);">10+</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-secondary);">Annual revenue (forecast)</span>
+            <span style="font-size:18px;font-weight:800;color:var(--accent5);">$2M+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 38 — RISKS ===== -->
+<div class="slide" id="slide-38">
+  <div class="slide-number">38 / 40</div>
+  <div class="eyebrow">Project Risks</div>
+  <h2>Risk <span class="gradient-text">Map</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;">
+    <div>
+      <h3 style="color:var(--accent5);margin-bottom:16px;">Critical Risks</h3>
+
+      <div class="risk-item">
+        <div class="risk-badge risk-high">HIGH</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Cold Start Problem</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Without conferences there are no users, without users there are no organizers. A critical barrier of the two-sided market.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-high">HIGH</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Well-Resourced Competitor</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">A large international player could launch a regional version and capture the market with a marketing budget.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-med">MED</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Academic Environment Conservatism</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Long decision-making cycles at universities, bureaucratic barriers, resistance to digitalization.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-med">MED</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Monetization Gap</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Academic audiences expect free services. Transitioning to a paid model could cause churn.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-low">LOW</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Technical Failures</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Overload during peak events (rankings publication, major forums), scalability issues.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent4);margin-bottom:16px;">Operational Risks</h3>
+
+      <div class="risk-item">
+        <div class="risk-badge risk-med">MED</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Data Quality</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Poor-quality or outdated conference data undermines platform trust. A verification system is required.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-med">MED</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Regulatortory changes</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Changes in education or personal data legislation may require substantial adaptation.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-low">LOW</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Reputational Risk</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Publishing dubious conferences could undermine academic community trust. Requires strict moderation.</p>
+        </div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-badge risk-low">LOW</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Team Retention</div>
+          <p style="font-size:12px;margin:0;color:var(--text-secondary);">Competition for IT talent in a growing market. Losing key specialists at an early stage is critical.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 39 — RISK MITIGATION ===== -->
+<div class="slide" id="slide-39">
+  <div class="slide-number">39 / 40</div>
+  <div class="eyebrow">Risk Mitigation Strategies</div>
+  <h2>Risk <span class="gradient-text">Management Strategy</span></h2>
+
+  <div class="grid-2">
+    <div class="card card-accent-green">
+      <span class="tag tag-red" style="margin-bottom:12px;">Risk: Cold Start</span>
+      <h3 style="font-size:15px;">Strategy: "Manual Launch"</h3>
+      <p style="font-size:13px;">Before automation — direct negotiations with 20–30 universities and organizers. Guaranteed catalogue population with the first conferences. Principle: "do things that don't scale" (Y Combinator).</p>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="tag tag-red" style="margin-bottom:12px;">Risk: Major Competitor</span>
+      <h3 style="font-size:15px;">Strategy: "Local Moat"</h3>
+      <p style="font-size:13px;">Building deep loyalty through culture and community. An international player can copy the features, but not the local context, language, and trust.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <span class="tag tag-amber" style="margin-bottom:12px;">Risk: University Conservatism</span>
+      <h3 style="font-size:15px;">Strategy: "Internal Champions"</h3>
+      <p style="font-size:13px;">Academic ambassador program from among loyal junior faculty and PhD students. Selling through internal champions, not through rectors.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <span class="tag tag-amber" style="margin-bottom:12px;">Risk: Monetization Gap</span>
+      <h3 style="font-size:15px;">Strategy: "Freemium + B2B"</h3>
+      <p style="font-size:13px;">End users (students, researchers) always have free access. Monetization is through organizations, not individual users.</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-amber" style="margin-bottom:12px;">Risk: Data Quality</span>
+      <h3 style="font-size:15px;">Strategy: "Verification + Reputation"</h3>
+      <p style="font-size:13px;">Conference organizer verification system. Participant ratings and reviews. Manual moderation at launch, automated after scaling.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="tag tag-amber" style="margin-bottom:12px;">Risk: Regulatory</span>
+      <h3 style="font-size:15px;">Strategy: "Compliance First"</h3>
+      <p style="font-size:13px;">Legal support from launch. Proactive engagement with the Ministry of Innovative Development. Status as a partner of state programs.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 40 — CONCLUSIONS ===== -->
+<div class="slide" id="slide-40">
+  <div class="glow-orb" style="width:600px;height:400px;background:rgba(37,99,235,0.04);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="slide-number">40 / 40</div>
+  <div class="eyebrow">Final Conclusions</div>
+  <h2>AkademHub — <span class="gradient-text">Infrastructure for the Future of Science</span></h2>
+
+  <div class="grid-2" style="align-items:start;gap:40px;margin-bottom:40px;">
+    <div>
+      <div class="highlight-box" style="margin-bottom:24px;">
+        <p style="font-size:16px;color:var(--text-primary);line-height:1.7;margin:0;">
+          AkademHub is not just a startup. It is the answer to a systemic challenge: the gap between science, business, and society in one of the world's most dynamically developing regions.
+        </p>
+      </div>
+
+      <ul class="feature-list">
+        <li>The market is ready: high demand for digital academic communication tools with no competitors</li>
+        <li>The timing is right: the government's digitalization agenda aligns with the platform's mission</li>
+        <li>The first mover gains a strategic advantage: network effect and community loyalty</li>
+        <li>The model is scalable: from Uzbekistan — to CIS — to Central Asia — to the global market</li>
+        <li>Social impact amplifies commercial impact: the mission creates long-term loyalty</li>
+      </ul>
+    </div>
+
+    <div class="flex-col" style="gap:16px;">
+      <div style="text-align:center;padding:24px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">Final Project Assessment</div>
+        <div class="grid-2" style="gap:12px;">
+          <div>
+            <div style="font-size:28px;font-weight:800;color:var(--accent);">HIGH</div>
+            <div style="font-size:11px;color:var(--text-muted);">Market Potential</div>
+          </div>
+          <div>
+            <div style="font-size:28px;font-weight:800;color:var(--accent3);">HIGH</div>
+            <div style="font-size:11px;color:var(--text-muted);">Social Impact</div>
+          </div>
+          <div>
+            <div style="font-size:28px;font-weight:800;color:var(--accent2);">MED</div>
+            <div style="font-size:11px;color:var(--text-muted);">Current Maturity</div>
+          </div>
+          <div>
+            <div style="font-size:28px;font-weight:800;color:var(--accent4);">HIGH</div>
+            <div style="font-size:11px;color:var(--text-muted);">Scaleability</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-accent-blue">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Recommendations</div>
+        <ul class="feature-list" style="gap:8px;">
+          <li style="font-size:12px;">Priority 1: populate the catalogue with 100+ conferences within 30 days</li>
+          <li style="font-size:12px;">Priority 2: launch the academic ambassador program</li>
+          <li style="font-size:12px;">Priority 3: establish partnerships with 3–5 leading universities in the country</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:40px;background:linear-gradient(135deg,rgba(37,99,235,0.06),rgba(124,58,237,0.06));border:1px solid rgba(37,99,235,0.15);border-radius:20px;">
+    <div class="large-icon-wrap" style="margin-bottom:16px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="m15 9-6 6M9 9l6 6"/></svg></div>
+    <p style="font-size:20px;color:var(--text-primary);font-weight:600;margin-bottom:12px;line-height:1.5;">
+      AkademHub is the next-generation infrastructure<br>for science, innovation, and academic communications.
+    </p>
+    <p style="font-size:14px;color:var(--text-secondary);margin:0;">Platform, that Central Asia has been building for decades — now exists.</p>
+    <div style="margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="https://akademhub.uz" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;text-decoration:none;padding:12px 28px;border-radius:100px;font-weight:700;font-size:14px;"><svg class="icon-svg" style="width:16px;height:16px;stroke:white;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> akademhub.uz</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom:16px;">
+    <span style="font-size:20px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AkademHub</span>
+  </div>
+  <p>Mass Communication Marketing Research · 40 analytical blocks · 2026</p>
+  <p style="margin-top:8px;">akademhub.uz · Uzbekistan · Central Asia</p>
+</footer>
+
+<script>
+// ====== SCROLL PROGRESS ======
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+  document.getElementById('scrollBar').style.width = progress + '%';
+
+  // Back to top
+  const btn = document.getElementById('backToTop');
+  if (scrollTop > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+
+  // Active slide dot
+  updateActiveDot();
+});
+
+document.getElementById('backToTop').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ====== SLIDE NAV DOTS ======
+const slides = document.querySelectorAll('.slide');
+const slideNavEl = document.getElementById('slideNav');
+slides.forEach((slide, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'slide-dot';
+  dot.title = 'Slide ' + (i + 1);
+  dot.addEventListener('click', () => {
+    slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  slideNavEl.appendChild(dot);
+});
+
+function updateActiveDot() {
+  const scrollMid = window.scrollY + window.innerHeight / 2;
+  let closestIdx = 0;
+  let closestDist = Infinity;
+  slides.forEach((slide, i) => {
+    const rect = slide.getBoundingClientRect();
+    const slideCenter = window.scrollY + rect.top + rect.height / 2;
+    const dist = Math.abs(scrollMid - slideCenter);
+    if (dist < closestDist) { closestDist = dist; closestIdx = i; }
+  });
+  document.querySelectorAll('.slide-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === closestIdx);
+  });
+}
+
+// ====== INTERSECTION OBSERVER — slides ======
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const slide = entry.target;
+      slide.classList.add('visible');
+      // Animate stat counters
+      slide.querySelectorAll('[data-count]').forEach(el => animateCount(el));
+      // Progress bars already handled by CSS var
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+slides.forEach(slide => observer.observe(slide));
+document.getElementById('slide-01').classList.add('visible');
+updateActiveDot();
+
+// ====== ANIMATED COUNTERS ======
+function animateCount(el) {
+  const target = parseFloat(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  const duration = 1200;
+  const start = performance.now();
+  const isFloat = String(target).includes('.');
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = target * ease;
+    el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ====== RIPPLE ON CARDS ======
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', e => {
+    const rect = card.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size/2}px;top:${e.clientY - rect.top - size/2}px`;
+    card.appendChild(r);
+    setTimeout(() => r.remove(), 650);
+  });
+});
+
+// ====== CURSOR GLOW ======
+const cursorGlow = document.getElementById('cursorGlow');
+if (cursorGlow && window.matchMedia('(pointer:fine)').matches) {
+  document.addEventListener('mousemove', e => {
+    cursorGlow.style.left = e.clientX + 'px';
+    cursorGlow.style.top  = e.clientY + 'px';
+  });
+} else if (cursorGlow) {
+  cursorGlow.style.display = 'none';
+}
+
+// ====== FLOATING PARTICLES ======
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['rgba(37,99,235,', 'rgba(124,58,237,', 'rgba(5,150,105,'];
+  for (let i = 0; i < 38; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      alpha: 0.12 + Math.random() * 0.22
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + p.alpha + ')';
+      ctx.fill();
+    });
+    // Draw connecting lines between nearby particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = 'rgba(37,99,235,' + (0.06 * (1 - dist / 110)) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ====== HERO COUNTER ANIMATION ======
+// Trigger counts for stat-value blocks when slide-01 becomes visible
+const heroSlide = document.getElementById('slide-01');
+const heroObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    heroSlide.querySelectorAll('.stat-value').forEach(el => {
+      const text = el.textContent.trim();
+      if (text === '40') {
+        let v = 0;
+        const iv = setInterval(() => { v++; el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue = v : null; if (v >= 40) clearInterval(iv); }, 30);
+      }
+    });
+  }
+}, { threshold: 0.3 });
+if (heroSlide) heroObserver.observe(heroSlide);
+
+// ====== CARD 3D TILT on desktop ======
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top)  / rect.height - 0.5;
+      card.style.transform = `translateY(-4px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) scale(1.01)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+</script>
+</body>
+</html>
